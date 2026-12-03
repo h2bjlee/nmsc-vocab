@@ -54,6 +54,10 @@
   "ainp": "https://w3id.org/nmsc/algorithm-input/",
   "extin": "https://w3id.org/nmsc/external-input/",
   "plab": "https://w3id.org/nmsc/product-label/",
+  "area": "https://w3id.org/nmsc/area/",
+  "pcov": "https://w3id.org/nmsc/product-coverage/",
+  "tl": "https://w3id.org/nmsc/observation-timeline/",
+  "tlsc": "https://w3id.org/nmsc/timeline-scene/",
   "skos": "http://www.w3.org/2004/02/skos/core#",
   "skosxl": "http://www.w3.org/2008/05/skos-xl#",
   "dct": "http://purl.org/dc/terms/",
@@ -134,17 +138,17 @@
    ],
    "owl:versionIRI": [
     {
-     "@id": "nmsc:0.30.0/"
+     "@id": "nmsc:0.31.0/"
     }
    ],
    "owl:priorVersion": [
     {
-     "@id": "nmsc:0.29.0/"
+     "@id": "nmsc:0.30.0/"
     }
    ],
    "owl:versionInfo": [
     {
-     "@value": "0.30.0"
+     "@value": "0.31.0"
     }
    ],
    "rdfs:comment": [
@@ -6073,6 +6077,514 @@
    ]
   },
   {
+   "@id": "nmsc:ProductCoverage",
+   "@type": [
+    "owl:Class"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "산출물 처리 영역",
+     "@language": "ko"
+    },
+    {
+     "@value": "Product coverage",
+     "@language": "en"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "산출물(유형) 하나 × 처리 영역 하나를 묶는 n항 관계 노드(운용·개발 분담·관측 능력·소프트웨어 설치·알고리즘 출력·알고리즘 입력과 같은 형상). 한쪽은 nmsc:coverageProduct(→ 산출물 개념), 다른 쪽은 nmsc:processingArea(→ 영역 개념), 축은 원천 스캔 영역 nmsc:sourceScanArea(0..1)와 그 영역의 격자 간격 dcat:spatialResolutionInMeters(0..1 — 영역마다 간격이 달라 산출물 수준 값을 비운 경우만), 근거는 dct:source. 처리 영역은 산출물 파일 속성 processing_area, 원천 스캔 영역은 observation_mode 에 해당한다 — 예를 들어 동아시아 영역 산출물을 전구 관측 자료에서 잘라 만들면 처리 영역은 동아시아, 원천 스캔 영역은 전구다. 원천 스캔 영역을 확인하지 못했으면 비운다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "An n-ary relation node that links one product (type) with one processing area (same shape as deployment, development responsibility, observing capability, software installation, algorithm output and algorithm input). One side is nmsc:coverageProduct (→ product concept), the other is nmsc:processingArea (→ area concept); the axes are the source scan area nmsc:sourceScanArea (0..1) and the grid spacing in that area dcat:spatialResolutionInMeters (0..1 — only when the product-level value was left empty because the spacing differs by area); the basis is dct:source. The processing area corresponds to the product file attribute processing_area and the source scan area to observation_mode — for example, when an East Asia area product is made by cutting Full Disk observations, the processing area is East Asia and the source scan area is Full Disk. The source scan area is left empty when it has not been confirmed.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:TimelineScene",
+   "@type": [
+    "owl:Class"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "관측 계획 장면",
+     "@language": "ko"
+    },
+    {
+     "@value": "Observation timeline scene",
+     "@language": "en"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "관측 계획 하나 × 스캔 영역(지구 관측 장면) 하나 × 그 계획의 한 주기에 그 장면을 관측하는 횟수를 묶는 n항 관계 노드. 한쪽은 nmsc:inTimeline(→ 관측 계획 개념), 다른 쪽은 nmsc:timelineScene(→ 스캔 영역), 축은 nmsc:scansPerCycle, 근거는 dct:source. 주기의 길이는 관측 계획 개념의 nmsc:repeatCycle 이다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "An n-ary relation node that ties one observation timeline × one scan area (Earth observation scene) × the number of times the timeline observes that scene in one cycle. One side is nmsc:inTimeline (→ timeline concept), the other nmsc:timelineScene (→ scan area); the axis is nmsc:scansPerCycle and the basis is dct:source. The cycle length is the nmsc:repeatCycle of the timeline concept.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:scannedBy",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "스캔하는 탑재체 운용",
+     "@language": "ko"
+    },
+    {
+     "@value": "scanned by",
+     "@language": "en"
+    }
+   ],
+   "rdfs:range": [
+    {
+     "@id": "nmsc:Deployment"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "이 영역을 따로 관측(스캔)하는 위성 × 탑재체 운용 노드. 스캔 영역에만 있고 처리 전용 영역에는 없다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The satellite × instrument deployment node that observes (scans) this area separately. Present only on scan areas, not on processing-only areas.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:timelineOf",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "관측 계획의 탑재체 운용",
+     "@language": "ko"
+    },
+    {
+     "@value": "timeline of",
+     "@language": "en"
+    }
+   ],
+   "rdfs:range": [
+    {
+     "@id": "nmsc:Deployment"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "이 관측 계획으로 관측하는 위성 × 탑재체 운용 노드.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The satellite × instrument deployment node that observes with this timeline.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:repeatCycle",
+   "@type": [
+    "owl:DatatypeProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "반복 주기",
+     "@language": "ko"
+    },
+    {
+     "@value": "repeat cycle",
+     "@language": "en"
+    }
+   ],
+   "rdfs:range": [
+    {
+     "@id": "xsd:duration"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "관측 계획이 장면 구성을 한 번 다 관측하고 되풀이하는 주기의 길이. 확인한 계획에만 있다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The length of the cycle in which a timeline observes its full set of scenes once before repeating. Present only on timelines where it has been confirmed.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:inTimeline",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "장면의 관측 계획",
+     "@language": "ko"
+    },
+    {
+     "@value": "in timeline",
+     "@language": "en"
+    }
+   ],
+   "rdfs:domain": [
+    {
+     "@id": "nmsc:TimelineScene"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "관측 계획 장면 노드의 관측 계획(정확히 하나).",
+     "@language": "ko"
+    },
+    {
+     "@value": "The observation timeline of an observation timeline scene node (exactly one).",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:timelineScene",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "관측 계획의 장면",
+     "@language": "ko"
+    },
+    {
+     "@value": "timeline scene",
+     "@language": "en"
+    }
+   ],
+   "rdfs:domain": [
+    {
+     "@id": "nmsc:TimelineScene"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "관측 계획 장면 노드의 스캔 영역(정확히 하나, 스캔 영역만).",
+     "@language": "ko"
+    },
+    {
+     "@value": "The scan area of an observation timeline scene node (exactly one, scan areas only).",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:scansPerCycle",
+   "@type": [
+    "owl:DatatypeProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "주기당 관측 횟수",
+     "@language": "ko"
+    },
+    {
+     "@value": "scans per cycle",
+     "@language": "en"
+    }
+   ],
+   "rdfs:domain": [
+    {
+     "@id": "nmsc:TimelineScene"
+    }
+   ],
+   "rdfs:range": [
+    {
+     "@id": "xsd:positiveInteger"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "관측 계획의 한 주기에 그 스캔 영역을 관측하는 횟수.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The number of times the scan area is observed in one cycle of the timeline.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:swathCount",
+   "@type": [
+    "owl:DatatypeProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "swath 수",
+     "@language": "ko"
+    },
+    {
+     "@value": "swath count",
+     "@language": "en"
+    }
+   ],
+   "rdfs:range": [
+    {
+     "@id": "xsd:positiveInteger"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "스캔 영역을 한 번 관측할 때의 swath 수. swath 는 탑재체가 서→동으로 한 번 쓸어 가는 관측 단위이고, 남북으로 걸음을 옮기며 쓴 swath 들이 모여 스캔 영역 하나의 관측이 된다. 영역의 범위는 swath 가 아니라 격자(영상 위치값과 화면 크기)로 정해진다. 스캔 영역에만 있다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The number of swaths in one observation of a scan area. A swath is one west-to-east sweep of the instrument; the swaths swept while stepping north to south together make one observation of a scan area. The extent of an area is set by its grid (image offsets and image size), not by swaths. Present only on scan areas.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:sceneId",
+   "@type": [
+    "owl:DatatypeProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "관측 장면 번호",
+     "@language": "ko"
+    },
+    {
+     "@value": "scene ID",
+     "@language": "en"
+    }
+   ],
+   "rdfs:range": [
+    {
+     "@id": "xsd:string"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "스캔 영역에 해당하는 탑재체 관측 장면(scene)의 번호 — GK-2A AMI 의 Scene ID(예: 전구 0, 확장 국지 영역 I8). 스캔 영역에만 있다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The number of the instrument observation scene that corresponds to a scan area — the GK-2A AMI Scene ID (e.g. Full Disk 0, Extended Local Area I8). Present only on scan areas.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:definedWithinArea",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "정의 바탕 영역",
+     "@language": "ko"
+    },
+    {
+     "@value": "defined within area",
+     "@language": "en"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "처리 설정이 이 영역을 다른 스캔 영역 격자 안의 창으로 정의했을 때 그 스캔 영역. 이 영역의 자료를 그 스캔 영역 자료에서 잘라 만들 수 있다는 뜻이며, 산출물마다 실제로 어느 스캔 자료를 썼는지는 nmsc:ProductCoverage 의 nmsc:sourceScanArea 에 적는다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "When the processing configuration defines this area as a window within the grid of another scan area, that scan area. It means data for this area can be cut from that scan area's data; which scan data each product actually used is recorded in nmsc:sourceScanArea of nmsc:ProductCoverage.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:coverageProduct",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "처리 영역의 산출물",
+     "@language": "ko"
+    },
+    {
+     "@value": "coverage product",
+     "@language": "en"
+    }
+   ],
+   "rdfs:domain": [
+    {
+     "@id": "nmsc:ProductCoverage"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "산출물 처리 영역 노드의 산출물(유형, 정확히 하나).",
+     "@language": "ko"
+    },
+    {
+     "@value": "The product (type) of a product coverage node (exactly one).",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:processingArea",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "처리 영역",
+     "@language": "ko"
+    },
+    {
+     "@value": "processing area",
+     "@language": "en"
+    }
+   ],
+   "rdfs:domain": [
+    {
+     "@id": "nmsc:ProductCoverage"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "산출물 처리 영역 노드의 처리 영역(정확히 하나) — 산출물 자료가 덮는 영역.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The processing area of a product coverage node (exactly one) — the area the product data covers.",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:sourceScanArea",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "원천 스캔 영역",
+     "@language": "ko"
+    },
+    {
+     "@value": "source scan area",
+     "@language": "en"
+    }
+   ],
+   "rdfs:domain": [
+    {
+     "@id": "nmsc:ProductCoverage"
+    }
+   ],
+   "rdfs:comment": [
+    {
+     "@value": "산출물 처리 영역 노드에서 그 산출물을 만든 관측 자료의 스캔 영역(최대 하나, 스캔 영역만). 처리 영역과 같을 수도 있다(확장 국지 영역 관측 자료로 확장 국지 영역 산출물을 만든 경우).",
+     "@language": "ko"
+    },
+    {
+     "@value": "In a product coverage node, the scan area of the observation data from which the product was made (at most one, scan areas only). It may be the same as the processing area (when an Extended Local Area product is made from Extended Local Area observations).",
+     "@language": "en"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
    "@id": "nmsc:scheme/satellite",
    "@type": [
     "skos:ConceptScheme"
@@ -7821,6 +8333,94 @@
    "dct:created": [
     {
      "@value": "2026-11-15",
+     "@type": "xsd:date"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:scheme/area",
+   "@type": [
+    "skos:ConceptScheme"
+   ],
+   "dct:title": [
+    {
+     "@value": "GK-2A 관측·산출 영역",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A observation and processing areas",
+     "@language": "en"
+    }
+   ],
+   "skos:scopeNote": [
+    {
+     "@value": "국가기상위성센터가 GK-2A 관측·산출물 처리에 쓰는 영역. 스캔 영역(전구·확장 국지 영역·국지 영역)은 AMI 가 따로 관측하는 지구 관측 장면이고, 처리 전용 영역(한국·동아시아·MAPLE 동아시아)은 처리 설정에서 전구 격자 안의 창으로 정의한 영역이다. 영역 이름과 좌표는 국가기상위성센터가 정한 것이라 다른 기관의 같은 이름 영역과 같은 대상이 아니다 — 외부 영역과 잇지 않는다. 같은 FD 라도 위성의 궤도 경도에 따라 실제 범위가 다르므로 영역은 위성마다 따로 둔다. 산출물이 어느 영역에서 만들어지는지는 산출물 × 처리 영역 노드(nmsc:ProductCoverage)에 적는다. 스캔 영역은 모두 싣고, 처리 전용 영역은 쓰는 것만 싣는다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "Areas used by NMSC for GK-2A observation and product processing. Scan areas (Full Disk, Extended Local Area, Local Area) are Earth observation scenes the AMI observes separately; processing-only areas (Korea, East Asia, East Asia for MAPLE) are areas defined in the processing configuration as windows within the Full Disk grid. Area names and coordinates are set by NMSC, so they are not the same thing as areas of the same name at other agencies — they are not linked to external areas. Even for FD the actual extent depends on the satellite's orbital longitude, so areas are kept per satellite. Which area a product is made in is recorded in the product × processing area node (nmsc:ProductCoverage). All scan areas are included; processing-only areas are included only when in use.",
+     "@language": "en"
+    }
+   ],
+   "nmsc:coverageNote": [
+    {
+     "@value": "좌표·격자(전구 격자 안 창의 열·행 범위, 람베르트 정각원추 격자 크기)는 아직 싣지 않았다 — 영역 하나에 투영·해상도별 격자가 여럿이라 다음 단계에서 영역 × 투영 × 해상도 노드로 싣는다. 뜻을 확인하지 못한 처리 영역 TP 는 넣지 않았다. AMI 관측 장면 가운데 지구 영역이 아닌 태양 보정(I2)·달(I9)은 넣지 않았다.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    }
+   ],
+   "dct:created": [
+    {
+     "@value": "2026-12-01",
+     "@type": "xsd:date"
+    }
+   ]
+  },
+  {
+   "@id": "nmsc:scheme/observation-timeline",
+   "@type": [
+    "skos:ConceptScheme"
+   ],
+   "dct:title": [
+    {
+     "@value": "GK-2A AMI 관측 계획",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A AMI observation timelines",
+     "@language": "en"
+    }
+   ],
+   "skos:scopeNote": [
+    {
+     "@value": "GK-2A AMI 가 무엇을 언제 관측할지 정한 관측 계획(Timeline). 개념마다 AMI 의 관측 계획 번호(Timeline ID)를 skos:notation 으로 둔다. 관측 계획은 영역과 다른 축이다 — 같은 스캔 영역이라도 계획에 따라 관측 주기와 횟수가 바뀌고, 달·태양 보정처럼 지구 영역이 아닌 장면이 들어간다. 계획 하나가 한 주기에 스캔 영역마다 몇 번 관측하는지는 관측 계획 장면 노드(nmsc:TimelineScene)에 적는다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "Observation timelines that set what the GK-2A AMI observes and when. Each concept carries the AMI timeline number (Timeline ID) as its skos:notation. A timeline is a different axis from an area — the same scan area is observed at a different cycle and count depending on the timeline, and timelines include scenes that are not Earth areas, such as the Moon and solar calibration. How many times a timeline observes each scan area in one cycle is recorded in the observation timeline scene node (nmsc:TimelineScene).",
+     "@language": "en"
+    }
+   ],
+   "nmsc:coverageNote": [
+    {
+     "@value": "관측 계획 장면 노드는 장면별 횟수를 확인한 정규 관측 계획에만 있다. 태양 보정 계획과 정규 관측 + 달 계획의 장면 구성·주기·운영 시기는 확인하지 못했다. 달·태양 보정 장면은 지구 영역이 아니라 영역 스킴에 없으므로 노드의 장면으로 쓰지 않는다.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 계획 모형: 어휘 관리자 결정(2026-12-01) — 관측 계획을 영역과 다른 축의 개념으로 두고, 계획 × 스캔 영역 × 주기당 관측 횟수를 노드로 적는다",
+     "@language": "ko"
+    }
+   ],
+   "dct:created": [
+    {
+     "@value": "2026-12-01",
      "@type": "xsd:date"
     }
    ]
@@ -106013,6 +106613,3996 @@
     },
     {
      "@value": "위성자료처리 모델러의 운영 알고리즘 분석 자료(비공개, 2026-11-15 판) total-precipitable-water(AAP: TQPROF 입력과 같음) → temperature-humidity-profile 주요 입력 칸",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "area:gk-2a-fd",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A 전구(FD)",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A Full Disk (FD)",
+     "@language": "en"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "FD",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "천리안위성 2A호(GK-2A) AMI 가 10분마다 한 번 관측하는, 위성에서 보이는 지구 원반 전체 영역. 실제 범위는 위성의 정지궤도 경도로 정해지므로 영역 좌표를 따로 두지 않는다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The whole Earth disk visible from GK-2A, observed by the AMI once every 10 minutes. Its actual extent follows from the satellite's geostationary longitude, so no separate area coordinates are given.",
+     "@language": "en"
+    }
+   ],
+   "nmsc:scannedBy": [
+    {
+     "@id": "dep:gk-2a-ami"
+    }
+   ],
+   "nmsc:sceneId": [
+    {
+     "@value": "0"
+    }
+   ],
+   "nmsc:swathCount": [
+    {
+     "@value": "23",
+     "@type": "xsd:positiveInteger"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "같은 이름 FD 라도 위성의 궤도 경도에 따라 실제로 보이는 범위가 다르다.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 FD 를 관측·산출 영역으로, 2 km 격자 5500×5500 으로 정의한 것을 확인했다(2026-12-01). 관측 횟수(10분마다 FD 1회)는 위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 확인했다. AMI 관측 장면 번호(Scene ID)는 FD 0·태양 보정 I2·LA I7·ELA I8·달 I9 이다. swath 수는 FD 23·ELA 5·LA 3·달 1 이다. GK-2A AMI L1B 표본 파일(2026-10-20)의 전역 속성 number_of_total_swaths 값과 같다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "area:gk-2a-ela",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A Extended Local Area (ELA)",
+     "@language": "en"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "ELA",
+     "@language": "en"
+    },
+    {
+     "@value": "Expanded Local Area",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "천리안위성 2A호(GK-2A) AMI 가 10분마다 다섯 번(2분 간격) 관측하는, 한반도를 포함하는 확장 국지 영역. 처리에서는 이 관측 자료를 그대로 쓰기도 하고, 전구(FD) 자료에서 같은 영역을 잘라 쓰기도 한다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The Extended Local Area, which includes the Korean Peninsula, observed by the GK-2A AMI five times every 10 minutes (2 minutes apart). Processing uses either these observations directly or the same area cut from Full Disk (FD) data.",
+     "@language": "en"
+    }
+   ],
+   "nmsc:scannedBy": [
+    {
+     "@id": "dep:gk-2a-ami"
+    }
+   ],
+   "nmsc:sceneId": [
+    {
+     "@value": "I8"
+    }
+   ],
+   "nmsc:swathCount": [
+    {
+     "@value": "5",
+     "@type": "xsd:positiveInteger"
+    }
+   ],
+   "nmsc:definedWithinArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "영문 이름은 2019 NMSC 약어 용어표의 Extended Local Area 를 대표로, 처리 설정 파일의 표기 Expanded Local Area 를 다른 이름으로 둔다. 처리 설정 사본 하나는 FD 안 시작 열을 1625 로 적었으나 크기 1900 열과 맞지 않아 1626 을 따른다(2026-12-01 확인).",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 ELA 를 관측·산출 영역(2 km 격자 1900×1200)으로, 또 FD 2 km 격자 안의 창(열 1626–3525, 행 414–1613)으로 정의한 것을 확인했다(2026-12-01). 관측 횟수는 위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 확인했다. AMI 관측 장면 번호(Scene ID)는 FD 0·태양 보정 I2·LA I7·ELA I8·달 I9 이다. swath 수는 FD 23·ELA 5·LA 3·달 1 이다. GK-2A AMI L1B 표본 파일(2026-10-20)의 전역 속성 number_of_total_swaths 값과 같다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "area:gk-2a-la",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A 국지 영역(LA)",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A Local Area (LA)",
+     "@language": "en"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "LA",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "천리안위성 2A호(GK-2A) AMI 가 10분마다 다섯 번(2분 간격) 관측하는 약 1,000 km × 1,000 km 의 소규모 지역 관측 영역.",
+     "@language": "ko"
+    },
+    {
+     "@value": "A small regional observation area of about 1,000 km × 1,000 km, observed by the GK-2A AMI five times every 10 minutes (2 minutes apart).",
+     "@language": "en"
+    }
+   ],
+   "nmsc:scannedBy": [
+    {
+     "@id": "dep:gk-2a-ami"
+    }
+   ],
+   "nmsc:sceneId": [
+    {
+     "@value": "I7"
+    }
+   ],
+   "nmsc:swathCount": [
+    {
+     "@value": "3",
+     "@type": "xsd:positiveInteger"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "처리 설정 파일은 LA 의 영상 위치값(COFF/LOFF)을 0 으로 두어 관측마다 위치가 바뀌는 영역으로 보이나 확인하지 못했다 — L1B 표본 두 장(2026-10-20 00·12 UTC)은 같은 위치(500×500 화소, 2 km)였다. 이 어휘의 산출물 가운데 LA 를 처리 영역으로 쓰는 것은 아직 확인하지 못했다.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "2019 NMSC 약어 용어표에서 LA 를 Local Area, 1,000 km × 1,000 km 소규모 지역 관측 영역으로 적은 것을 확인했다. 관측 횟수(10분마다 5회, 120초 간격)는 위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 확인했다. AMI 관측 장면 번호(Scene ID)는 FD 0·태양 보정 I2·LA I7·ELA I8·달 I9 이다. swath 수는 FD 23·ELA 5·LA 3·달 1 이다. GK-2A AMI L1B 표본 파일(2026-10-20)의 전역 속성 number_of_total_swaths 값과 같다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "area:gk-2a-ko",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A Korea area (KO)",
+     "@language": "en"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "KO",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "국가기상위성센터가 GK-2A 산출물 처리에 쓰려고 정한 한국 둘레의 처리 영역. 따로 관측하는 영역이 아니며, 처리 설정에서는 전구(FD) 2 km 격자 안의 창으로 정의한다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "A processing area around Korea defined by NMSC for producing GK-2A products. It is not separately observed; the processing configuration defines it as a window within the Full Disk (FD) 2 km grid.",
+     "@language": "en"
+    }
+   ],
+   "skos:editorialNote": [
+    {
+     "@value": "한국어 대표 라벨은 처리 설정 파일의 영문 이름을 옮긴 것이다 — 번역 검토 전",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:definedWithinArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "산출물 파일은 이 영역을 람베르트 정각원추 2 km 격자(900×900)로도 낸다 — 격자 정의는 다음 단계. 일부 산출물은 KO 를 ELA 자료에서 잘라 쓴다(산출물별 원천은 nmsc:ProductCoverage 의 원천 스캔 영역).",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 KO 를 FD 에서 잘라 내는 산출 영역(FD 2 km 격자의 열 2251–3150, 행 578–1277, 900×700)으로 정의한 것을 확인했다(2026-12-01). 정규 관측 영역이 FD·LA·ELA 셋뿐인 것은 위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "area:gk-2a-ea",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A East Asia area (EA)",
+     "@language": "en"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "EA",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "국가기상위성센터가 GK-2A 산출물 처리에 쓰려고 정한 동아시아 처리 영역. 따로 관측하는 영역이 아니며, 처리 설정에서는 전구(FD) 2 km 격자 안의 창으로 정의한다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "A processing area over East Asia defined by NMSC for producing GK-2A products. It is not separately observed; the processing configuration defines it as a window within the Full Disk (FD) 2 km grid.",
+     "@language": "en"
+    }
+   ],
+   "skos:editorialNote": [
+    {
+     "@value": "한국어 대표 라벨은 처리 설정 파일의 영문 이름을 옮긴 것이다 — 번역 검토 전",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:definedWithinArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "산출물 파일은 이 영역을 람베르트 정각원추 2 km 격자(3000×2600)로도 낸다 — 격자 정의는 다음 단계.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 EA 를 FD 에서 잘라 내는 산출 영역(FD 2 km 격자의 열 1110–4309, 행 305–2304, 3200×2000)으로 정의한 것을 확인했다(2026-12-01)",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "area:gk-2a-mp",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/area"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A MAPLE 동아시아 영역(MP)",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A East Asia area for MAPLE (MP)",
+     "@language": "en"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "MP",
+     "@language": "en"
+    },
+    {
+     "@value": "EA2",
+     "@language": "en"
+    },
+    {
+     "@value": "Expanded Area (type 2) for MAPLE",
+     "@language": "en"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "국가기상위성센터가 GK-2A 초단기 예측(MAPLE) 처리에 쓰려고 정한 동아시아 처리 영역. 따로 관측하는 영역이 아니며, 처리 설정에서는 전구(FD) 2 km 격자 안의 창으로 정의한다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "A processing area over East Asia defined by NMSC for GK-2A very-short-range forecasting (MAPLE). It is not separately observed; the processing configuration defines it as a window within the Full Disk (FD) 2 km grid.",
+     "@language": "en"
+    }
+   ],
+   "skos:editorialNote": [
+    {
+     "@value": "한국어 대표 라벨은 처리 설정 파일의 영문 이름을 옮긴 것이다 — 번역 검토 전",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:definedWithinArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "EA2 와 MP 는 처리 설정에서 같은 열·행 오프셋을 쓰는 같은 창이다.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "국가기상위성센터 자료처리 코드저장소(비공개)의 MAPLE 처리 설정 파일에서 MP 를 'MAPLE 용 동아시아'로, 같은 창을 'MAPLE 용 확장 영역(2형, EA2)'으로 FD 2 km 격자의 열 1201–4200, 행 1–3000(3000×3000)에 정의한 것을 확인했다(2026-12-01)",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-detection--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름탐지 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-detection"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-detection--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름탐지 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-detection"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "분석 자료는 FD 를 돌리지 않는다고 적었으나 운영 표본 파일(2026-10-20 관측)에 FD 산출물이 있다",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인)",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-top-height--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "운정고도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-top-height"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다 — 같은 CTPS 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-top-height--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "운정고도 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-top-height"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다 — 같은 CTPS 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-top-temperature--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "운정온도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-top-temperature"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다 — 같은 CTPS 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-top-temperature--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "운정온도 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-top-temperature"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다 — 같은 CTPS 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-top-pressure--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "운정기압 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-top-pressure"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다 — 같은 CTPS 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-top-pressure--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "운정기압 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-top-pressure"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다 — 같은 CTPS 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-phase--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "운상 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-phase"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다 — 같은 CTPS 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-phase--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "운상 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-phase"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다 — 같은 CTPS 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:daytime-cloud-optical-thickness--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름광학두께(가시 추정) × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:daytime-cloud-optical-thickness"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:daytime-cloud-optical-thickness--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름광학두께(가시 추정) × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:daytime-cloud-optical-thickness"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-effective-radius--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름입자유효반경 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-effective-radius"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:cloud-effective-radius--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름입자유효반경 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:cloud-effective-radius"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:liquid-water-path--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름수액경로 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:liquid-water-path"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:liquid-water-path--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름수액경로 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:liquid-water-path"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ice-water-path--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름빙정경로 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ice-water-path"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ice-water-path--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름빙정경로 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ice-water-path"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:nighttime-cloud-optical-thickness--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름광학두께(적외 추정) × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:nighttime-cloud-optical-thickness"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:nighttime-cloud-optical-thickness--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "구름광학두께(적외 추정) × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:nighttime-cloud-optical-thickness"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판)에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ai-total-cloud-amount--gk-2a-ko",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "전운량(기계학습 추정) × GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ai-total-cloud-amount"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 KO 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:fog-detection--gk-2a-ea",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "안개탐지 × GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:fog-detection"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ea"
+    }
+   ],
+   "dcat:spatialResolutionInMeters": [
+    {
+     "@value": "2000",
+     "@type": "xsd:decimal"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 EA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:fog-detection--gk-2a-ko",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "안개탐지 × GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:fog-detection"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ko"
+    }
+   ],
+   "dcat:spatialResolutionInMeters": [
+    {
+     "@value": "500",
+     "@type": "xsd:decimal"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 KO 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:dl-convection-precursor--gk-2a-ko",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "딥러닝 대류운 전조탐지 × GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:dl-convection-precursor"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 KO 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:probabilistic-convective-initiation--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "대류운 발생 확률 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:probabilistic-convective-initiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:object-convective-initiation--gk-2a-ea",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "객체기반 대류발생탐지 × GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:object-convective-initiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ea"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 EA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:convective-initiation-radar-lightning--gk-2a-ko",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "대류운발생탐지(레이더 및 낙뢰합성) × GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:convective-initiation-radar-lightning"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 KO 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:convective-lifecycle--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "대류운일생감시 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:convective-lifecycle"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "격자가 아니라 영역 안 대류 세포 목록이다",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ai-solar-radiation--gk-2a-ko",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "일사량(기계학습 추정) × GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ai-solar-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 KO 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ai-uv-index--gk-2a-ko",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "자외선지수 × GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ai-uv-index"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 KO 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:longwave-radiation--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "장파복사에너지(3종) × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:longwave-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 LWRAD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:downward-longwave-radiation--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "지표면 하향장파복사 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:downward-longwave-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 LWRAD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:upward-longwave-radiation--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "지표면 상향장파복사 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:upward-longwave-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 LWRAD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:outgoing-longwave-radiation--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "대기상한 상향장파복사 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:outgoing-longwave-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 LWRAD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:shortwave-radiation--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "단파복사에너지(3종) × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:shortwave-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 SWRAD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:reflected-shortwave-radiation--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "대기상한 상향단파복사 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:reflected-shortwave-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 SWRAD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:downward-shortwave-radiation--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "지표면 하향단파복사 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:downward-shortwave-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 SWRAD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:absorbed-shortwave-radiation--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "지표면 흡수단파복사 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:absorbed-shortwave-radiation"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다 — 같은 SWRAD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:radiance--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "채널 격자통계 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:radiance"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인)",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ocean-front--gk-2a-ea",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "해양전선 × GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ocean-front"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ea"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 EA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=EA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:vessel-icing--gk-2a-ea",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "선박착빙지수 × GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:vessel-icing"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ea"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 EA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=EA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:air-sea-temperature-difference--gk-2a-ko",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "해기차 × GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:air-sea-temperature-difference"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ko"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "그림은 FD 자료로 그리지만 수치 자료의 영역은 KO 다",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 KO 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:sea-surface-current--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "해류 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:sea-surface-current"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:multi-satellite-sst--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "해수면온도(다중위성 합성) × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:multi-satellite-sst"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:sst--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "해수면온도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:sst"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:sst-composite--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "해수면온도(1일, 5일, 10일) × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:sst-composite"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:sst-anomaly-index--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "수온변동지수 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:sst-anomaly-index"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:land-surface-temperature--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "지표면온도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:land-surface-temperature"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:surface-reflectance--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "지표면반사도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:surface-reflectance"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:land-surface-emissivity--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "지표면방출율 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:land-surface-emissivity"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:surface-albedo--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "지표면알베도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:surface-albedo"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:brdf--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "양방향반사율분포도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:brdf"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:snow-depth--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "적설깊이 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:snow-depth"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ndvi--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "정규화식생지수 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ndvi"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:fire-radiative-power--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "산불방사열 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:fire-radiative-power"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:fire-danger--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "산불위험도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:fire-danger"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:amv-sea-surface-wind--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "해상풍(대기운동벡터) × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:amv-sea-surface-wind"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:basic-forecast-imagery--gk-2a-mp",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "기본예측영상(0.64, 6.3, 10.5㎛) × GK-2A MAPLE 동아시아 영역(MP)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:basic-forecast-imagery"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-mp"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "MAPLE 처리 설정이 관측 영역 FD 에서 산출 영역 MP 를 잘라 쓴다",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 MP 근거: 국가기상위성센터 자료처리 코드저장소(비공개)의 MAPLE 실행 스크립트에서 관측 영역 FD·산출 영역 MP 를 확인했다(2026-12-01); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:forecast-analysis-imagery--gk-2a-mp",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "예보분석예측영상(지상운량, 운형, 강우강도) × GK-2A MAPLE 동아시아 영역(MP)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:forecast-analysis-imagery"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-mp"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "MAPLE 처리 설정이 관측 영역 FD 에서 산출 영역 MP 를 잘라 쓴다",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 MP 근거: 국가기상위성센터 자료처리 코드저장소(비공개)의 MAPLE 실행 스크립트에서 관측 영역 FD·산출 영역 MP 를 확인했다(2026-12-01); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:snow-cover--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "적설탐지 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:snow-cover"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:sea-ice--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "해빙탐지 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:sea-ice"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:overshooting-top--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "성층권 침투 대류운 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:overshooting-top"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:icing--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "착빙 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:icing"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:total-ozone--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "총오존량 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:total-ozone"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:volcanic-ash--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "화산재탐지/고도/양 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:volcanic-ash"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:volcanic-ash-height--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "화산재 고도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:volcanic-ash-height"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:sulfur-dioxide--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "이산화황 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:sulfur-dioxide"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:volcanic-ash-mass--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "화산재 양 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:volcanic-ash-mass"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다; 화산재 고도와 같은 FD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:volcanic-ash-detection--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "화산재 탐지 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:volcanic-ash-detection"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:volcanic-ash-detection--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "화산재 탐지 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:volcanic-ash-detection"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:rainfall-rate--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "강우강도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:rainfall-rate"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:rainfall-rate--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "강우강도 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:rainfall-rate"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:probability-of-rainfall--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "강수확률 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:probability-of-rainfall"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:rainfall-potential--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "잠재강수량 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:rainfall-potential"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다; 강우확률과 같은 FD 파일",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:multi-satellite-rainfall-rate--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "강우강도(다중위성 합성) × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:multi-satellite-rainfall-rate"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dcat:spatialResolutionInMeters": [
+    {
+     "@value": "10000",
+     "@type": "xsd:decimal"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-28 판)에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:multi-satellite-rainfall-rate--gk-2a-mp",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "강우강도(다중위성 합성) × GK-2A MAPLE 동아시아 영역(MP)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:multi-satellite-rainfall-rate"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-mp"
+    }
+   ],
+   "dcat:spatialResolutionInMeters": [
+    {
+     "@value": "2000",
+     "@type": "xsd:decimal"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 MP 근거: 위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-28 판)에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ai-simulated-radar-all-season--gk-2a-ea",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "모의레이더 강우강도(기계학습, 사계절 학습) × GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ai-simulated-radar-all-season"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ea"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 EA 근거: 산출물 파일 이름의 영역 코드 ea(위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-28 판))",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ai-simulated-radar-summer--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "모의레이더 강우강도(기계학습, 여름철 학습) × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ai-simulated-radar-summer"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "람베르트 정각원추로 다시 투영한 ELA 격자로 낸다",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 산출물 파일 이름의 영역 코드 ela(명세 gk2a-ai-rdr-summer)",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ai-simulated-radar-winter--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "모의레이더 강우강도(기계학습, 겨울철 학습) × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ai-simulated-radar-winter"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "람베르트 정각원추로 다시 투영한 ELA 격자로 낸다",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 산출물 파일 이름의 영역 코드 ela(명세 gk2a-ai-rdr-winter)",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:temperature-humidity-profile--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "연직온습도프로파일 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:temperature-humidity-profile"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:atmospheric-instability--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "대기안정도 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:atmospheric-instability"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "ELA 2 km 값은 나눈 산출물 ai-atmospheric-instability 몫",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:total-precipitable-water--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "가강수량 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:total-precipitable-water"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "ELA 2 km 값은 나눈 산출물 ai-total-precipitable-water 몫",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ai-atmospheric-instability--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "대기안정도(기계학습 추정) × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ai-atmospheric-instability"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "원천 스캔 영역은 비워 둔다: 파일 속성은 ELA 관측이라 적었으나 위성자료처리 모델러는 FD 입력을 ELA 창으로 잘라 쓴다고 보았다(2026-11-30) — 담당자 확인 필요",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:ai-total-precipitable-water--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "가강수량(기계학습 추정) × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:ai-total-precipitable-water"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "원천 스캔 영역은 비워 둔다: 파일 속성은 ELA 관측이라 적었으나 위성자료처리 모델러는 FD 입력을 ELA 창으로 잘라 쓴다고 보았다(2026-11-30) — 담당자 확인 필요",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:aerosol-detection--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "에어로졸탐지 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:aerosol-detection"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인)",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:aerosol-detection--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "에어로졸탐지 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:aerosol-detection"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인)",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:aerosol-optical-depth--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "에어로졸광학두께 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:aerosol-optical-depth"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:aerosol-optical-depth--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "에어로졸광학두께 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:aerosol-optical-depth"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "nmsc:sourceScanArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:dust-optical-depth--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "황사광학두께 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:dust-optical-depth"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:dust-optical-depth--gk-2a-ela",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "황사광학두께 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:dust-optical-depth"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 ELA 근거: 분석 자료에서 이 영역의 자료를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:surface-dust-concentration--gk-2a-ea",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "미세먼지 농도(지상) × GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:surface-dust-concentration"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ea"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 EA 근거: 산출물 파일 이름의 영역 코드 ea(위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판))",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:aerosol-visibility--gk-2a-ea",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "에어로졸 시정 × GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:aerosol-visibility"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ea"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 EA 근거: 산출물 파일 이름의 영역 코드 ea(위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판))",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:aerosol-composite--gk-2a-ea",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "에어로졸광학두께(1시간 합성) × GK-2A 동아시아 영역(EA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:aerosol-composite"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ea"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 EA 근거: 산출물 파일 이름의 영역 코드 ea(위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판))",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:vhi-drought--gk-2a-fd",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "VHI 가뭄감시 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:vhi-drought"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 FD 근거: 산출물 파일 이름의 영역 코드 fd(위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판))",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "pcov:severe-weather-threshold-index--gk-2a-ko",
+   "@type": [
+    "nmsc:ProductCoverage"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "위험기상임계지수 × GK-2A 한국 영역(KO)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:coverageProduct": [
+    {
+     "@id": "prod:severe-weather-threshold-index"
+    }
+   ],
+   "nmsc:processingArea": [
+    {
+     "@id": "area:gk-2a-ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "처리 영역 KO 근거: 산출물 파일 이름의 영역 코드 ko(위성자료처리 모델러의 알고리즘 재구현 명세(비공개, 2026-10-26 판))",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "tl:gk-2a-ami-operational",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/observation-timeline"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/observation-timeline"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A AMI 정규 관측 계획",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A AMI Operational timeline",
+     "@language": "en"
+    }
+   ],
+   "skos:notation": [
+    {
+     "@value": "1"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "천리안위성 2A호(GK-2A) AMI 의 정규 관측 계획. 10분 주기마다 전구(FD) 1회, 확장 국지 영역(ELA) 5회, 국지 영역(LA) 5회를 관측한다.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The operational observation timeline of the GK-2A AMI. In every 10-minute cycle it observes the Full Disk (FD) once, the Extended Local Area (ELA) five times and the Local Area (LA) five times.",
+     "@language": "en"
+    }
+   ],
+   "skos:editorialNote": [
+    {
+     "@value": "한국어 대표 라벨은 관측 계획의 영문 이름을 옮긴 것이다 — 번역 검토 전",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:timelineOf": [
+    {
+     "@id": "dep:gk-2a-ami"
+    }
+   ],
+   "nmsc:repeatCycle": [
+    {
+     "@value": "PT10M",
+     "@type": "xsd:duration"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "정규 관측 일정 기록은 파일 시각에서 정리한 것이라 그 시각의 관측 계획 번호를 직접 보이지는 않는다 — 정규 관측 계획(1)의 구성으로 둔다.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 계획 모형: 어휘 관리자 결정(2026-12-01) — 관측 계획을 영역과 다른 축의 개념으로 두고, 계획 × 스캔 영역 × 주기당 관측 횟수를 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "AMI 관측 계획 번호(Timeline ID)는 1 AMI Operational·2 Solar Calibration·I8 AMI Operational + Moon 이다. 10분 주기의 장면별 관측 횟수(FD 1·ELA 5·LA 5)는 위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21 — 운영 L1B 파일 시각에서 정리)에서 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "tl:gk-2a-ami-solar-calibration",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/observation-timeline"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/observation-timeline"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A AMI 태양 보정 관측 계획",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A AMI Solar Calibration timeline",
+     "@language": "en"
+    }
+   ],
+   "skos:notation": [
+    {
+     "@value": "2"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "천리안위성 2A호(GK-2A) AMI 의 태양 보정 관측 계획.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The solar calibration observation timeline of the GK-2A AMI.",
+     "@language": "en"
+    }
+   ],
+   "skos:editorialNote": [
+    {
+     "@value": "한국어 대표 라벨은 관측 계획의 영문 이름을 옮긴 것이다 — 번역 검토 전",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:timelineOf": [
+    {
+     "@id": "dep:gk-2a-ami"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "장면 구성·주기·운영 시기는 확인하지 못했다. AMI 장면 번호 I2 도 Solar Calibration 이다.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 계획 모형: 어휘 관리자 결정(2026-12-01) — 관측 계획을 영역과 다른 축의 개념으로 두고, 계획 × 스캔 영역 × 주기당 관측 횟수를 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "AMI 관측 계획 번호(Timeline ID)는 1 AMI Operational·2 Solar Calibration·I8 AMI Operational + Moon 이다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "tl:gk-2a-ami-operational-moon",
+   "@type": [
+    "skos:Concept"
+   ],
+   "skos:inScheme": [
+    {
+     "@id": "nmsc:scheme/observation-timeline"
+    }
+   ],
+   "skos:topConceptOf": [
+    {
+     "@id": "nmsc:scheme/observation-timeline"
+    }
+   ],
+   "skos:prefLabel": [
+    {
+     "@value": "GK-2A AMI 정규 관측 + 달 관측 계획",
+     "@language": "ko"
+    },
+    {
+     "@value": "GK-2A AMI Operational + Moon timeline",
+     "@language": "en"
+    }
+   ],
+   "skos:notation": [
+    {
+     "@value": "I8"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "천리안위성 2A호(GK-2A) AMI 의 정규 관측에 달 관측 장면을 더한 관측 계획.",
+     "@language": "ko"
+    },
+    {
+     "@value": "The GK-2A AMI observation timeline that adds a Moon observation scene to the operational observations.",
+     "@language": "en"
+    }
+   ],
+   "skos:editorialNote": [
+    {
+     "@value": "한국어 대표 라벨은 관측 계획의 영문 이름을 옮긴 것이다 — 번역 검토 전",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:timelineOf": [
+    {
+     "@id": "dep:gk-2a-ami"
+    }
+   ],
+   "skos:note": [
+    {
+     "@value": "장면별 관측 횟수·주기·운영 시기는 확인하지 못했다. 달 장면은 장면 번호 I9, 1 swath 다. Timeline ID I8 은 장면 번호 I8(확장 국지 영역)과 글자만 같은 다른 번호다.",
+     "@language": "ko"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 계획 모형: 어휘 관리자 결정(2026-12-01) — 관측 계획을 영역과 다른 축의 개념으로 두고, 계획 × 스캔 영역 × 주기당 관측 횟수를 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "AMI 관측 계획 번호(Timeline ID)는 1 AMI Operational·2 Solar Calibration·I8 AMI Operational + Moon 이다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "tlsc:gk-2a-ami-operational--gk-2a-fd",
+   "@type": [
+    "nmsc:TimelineScene"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "GK-2A AMI 정규 관측 계획 × GK-2A 전구(FD)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:inTimeline": [
+    {
+     "@id": "tl:gk-2a-ami-operational"
+    }
+   ],
+   "nmsc:timelineScene": [
+    {
+     "@id": "area:gk-2a-fd"
+    }
+   ],
+   "nmsc:scansPerCycle": [
+    {
+     "@value": "1",
+     "@type": "xsd:positiveInteger"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 계획 모형: 어휘 관리자 결정(2026-12-01) — 관측 계획을 영역과 다른 축의 개념으로 두고, 계획 × 스캔 영역 × 주기당 관측 횟수를 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 10분 주기마다 FD 1회(600초 간격)를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "tlsc:gk-2a-ami-operational--gk-2a-ela",
+   "@type": [
+    "nmsc:TimelineScene"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "GK-2A AMI 정규 관측 계획 × GK-2A 확장 국지 영역(ELA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:inTimeline": [
+    {
+     "@id": "tl:gk-2a-ami-operational"
+    }
+   ],
+   "nmsc:timelineScene": [
+    {
+     "@id": "area:gk-2a-ela"
+    }
+   ],
+   "nmsc:scansPerCycle": [
+    {
+     "@value": "5",
+     "@type": "xsd:positiveInteger"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 계획 모형: 어휘 관리자 결정(2026-12-01) — 관측 계획을 영역과 다른 축의 개념으로 두고, 계획 × 스캔 영역 × 주기당 관측 횟수를 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 10분 주기마다 ELA 5회(120초 간격, LA 와 같은 시각)를 확인했다",
+     "@language": "ko"
+    }
+   ]
+  },
+  {
+   "@id": "tlsc:gk-2a-ami-operational--gk-2a-la",
+   "@type": [
+    "nmsc:TimelineScene"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "GK-2A AMI 정규 관측 계획 × GK-2A 국지 영역(LA)",
+     "@language": "ko"
+    }
+   ],
+   "nmsc:inTimeline": [
+    {
+     "@id": "tl:gk-2a-ami-operational"
+    }
+   ],
+   "nmsc:timelineScene": [
+    {
+     "@id": "area:gk-2a-la"
+    }
+   ],
+   "nmsc:scansPerCycle": [
+    {
+     "@value": "5",
+     "@type": "xsd:positiveInteger"
+    }
+   ],
+   "dct:source": [
+    {
+     "@value": "관측 계획 모형: 어휘 관리자 결정(2026-12-01) — 관측 계획을 영역과 다른 축의 개념으로 두고, 계획 × 스캔 영역 × 주기당 관측 횟수를 노드로 적는다",
+     "@language": "ko"
+    },
+    {
+     "@value": "위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 10분 주기마다 LA 5회(120초 간격)를 확인했다",
      "@language": "ko"
     }
    ]

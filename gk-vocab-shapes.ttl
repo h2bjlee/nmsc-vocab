@@ -449,6 +449,101 @@ nmsc:AlgorithmOutputShape a sh:NodeShape ;
         sh:path dct:source ; sh:minCount 1 ;
         sh:message "알고리즘 출력 노드에는 출처(dct:source)가 있어야 한다" ] .
 
+# ---------------------------------------------------------------- 관측·산출 영역·산출물 처리 영역 노드(C16 관측 영역)
+# 산출물 × 처리 영역 n항 노드. 원천 스캔 영역은 스캔 영역(nmsc:scannedBy 있음)만, 노드에는 산출 주기를 두지 않는다(영역별 격자 간격만).
+nmsc:ProductCoverageShape a sh:NodeShape ;
+    sh:targetClass nmsc:ProductCoverage ;
+    sh:property [
+        sh:path rdfs:label ; sh:minCount 1 ;
+        sh:message "산출물 처리 영역 노드에는 사람이 읽을 라벨이 필요하다" ] ;
+    sh:property [
+        sh:path nmsc:coverageProduct ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/product> ] ] ;
+        sh:message "산출물 처리 영역 노드는 산출물(scheme/product) 개념 정확히 하나를 가리킨다" ] ;
+    sh:property [
+        sh:path nmsc:processingArea ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/area> ] ] ;
+        sh:message "산출물 처리 영역 노드는 영역(scheme/area) 개념 정확히 하나를 처리 영역으로 가리킨다" ] ;
+    sh:property [
+        sh:path nmsc:sourceScanArea ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path nmsc:scannedBy ; sh:minCount 1 ] ] ;
+        sh:message "원천 스캔 영역은 최대 하나이고 스캔 영역(nmsc:scannedBy 가 있는 영역)이어야 한다" ] ;
+    sh:property [
+        sh:path <http://www.w3.org/ns/dcat#spatialResolutionInMeters> ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+        sh:message "산출물 처리 영역 노드의 격자 간격은 최대 하나(xsd:decimal, 미터)" ] ;
+    sh:property [
+        sh:path <http://www.w3.org/ns/dcat#temporalResolution> ; sh:maxCount 0 ;
+        sh:message "산출물 처리 영역 노드에는 산출 주기를 두지 않는다 — 영역별 격자 간격만" ] ;
+    sh:property [
+        sh:path dct:source ; sh:minCount 1 ;
+        sh:message "산출물 처리 영역 노드에는 출처(dct:source)가 있어야 한다" ] .
+
+nmsc:ScanAreaShape a sh:NodeShape ;
+    sh:targetSubjectsOf nmsc:scannedBy ;
+    sh:property [
+        sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/area> ;
+        sh:message "nmsc:scannedBy 의 주어는 영역(scheme/area) 개념이어야 한다" ] ;
+    sh:property [
+        sh:path nmsc:scannedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nmsc:Deployment ;
+        sh:message "스캔 영역은 그 영역을 관측하는 탑재체 운용 노드(nmsc:Deployment) 하나를 가리킨다" ] ;
+    sh:property [
+        sh:path nmsc:swathCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ;
+        sh:message "스캔 영역에는 한 번 관측의 swath 수(nmsc:swathCount, 양의 정수) 하나가 있다" ] ;
+    sh:property [
+        sh:path nmsc:sceneId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "스캔 영역에는 관측 장면 번호(nmsc:sceneId, 문자열) 하나가 있다" ] .
+
+nmsc:SceneAttributeShape a sh:NodeShape ;
+    sh:targetSubjectsOf nmsc:swathCount , nmsc:sceneId ;
+    sh:property [
+        sh:path nmsc:scannedBy ; sh:minCount 1 ;
+        sh:message "swath 수(nmsc:swathCount)·관측 장면 번호(nmsc:sceneId)는 스캔 영역(nmsc:scannedBy 가 있는 영역)에만 둔다" ] .
+
+nmsc:ObservationTimelineShape a sh:NodeShape ;
+    sh:targetSubjectsOf nmsc:timelineOf , nmsc:repeatCycle ;
+    sh:property [
+        sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/observation-timeline> ;
+        sh:message "nmsc:timelineOf·nmsc:repeatCycle 의 주어는 관측 계획(scheme/observation-timeline) 개념이어야 한다" ] ;
+    sh:property [
+        sh:path nmsc:timelineOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nmsc:Deployment ;
+        sh:message "관측 계획은 그 계획으로 관측하는 탑재체 운용 노드(nmsc:Deployment) 하나를 가리킨다" ] ;
+    sh:property [
+        sh:path nmsc:repeatCycle ; sh:maxCount 1 ; sh:datatype xsd:duration ;
+        sh:message "관측 계획의 반복 주기는 최대 하나(xsd:duration)" ] ;
+    sh:property [
+        sh:path skos:notation ; sh:minCount 1 ;
+        sh:message "관측 계획에는 관측 계획 번호(Timeline ID)를 skos:notation 으로 둔다" ] .
+
+nmsc:TimelineSceneShape a sh:NodeShape ;
+    sh:targetClass nmsc:TimelineScene ;
+    sh:property [
+        sh:path rdfs:label ; sh:minCount 1 ;
+        sh:message "관측 계획 장면 노드에는 사람이 읽을 라벨이 필요하다" ] ;
+    sh:property [
+        sh:path nmsc:inTimeline ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/observation-timeline> ] ] ;
+        sh:message "관측 계획 장면 노드는 관측 계획(scheme/observation-timeline) 개념 정확히 하나를 가리킨다" ] ;
+    sh:property [
+        sh:path nmsc:timelineScene ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path nmsc:scannedBy ; sh:minCount 1 ] ] ;
+        sh:message "관측 계획 장면 노드는 스캔 영역(nmsc:scannedBy 가 있는 영역) 정확히 하나를 가리킨다" ] ;
+    sh:property [
+        sh:path nmsc:scansPerCycle ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ;
+        sh:message "관측 계획 장면 노드에는 주기당 관측 횟수(양의 정수) 하나가 있다" ] ;
+    sh:property [
+        sh:path dct:source ; sh:minCount 1 ;
+        sh:message "관측 계획 장면 노드에는 출처(dct:source)가 있어야 한다" ] .
+
+nmsc:DefinedWithinAreaShape a sh:NodeShape ;
+    sh:targetSubjectsOf nmsc:definedWithinArea ;
+    sh:property [
+        sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/area> ;
+        sh:message "nmsc:definedWithinArea 의 주어는 영역(scheme/area) 개념이어야 한다" ] ;
+    sh:property [
+        sh:path nmsc:definedWithinArea ; sh:maxCount 1 ;
+        sh:node [ sh:property [ sh:path nmsc:scannedBy ; sh:minCount 1 ] ] ;
+        sh:message "정의 바탕 영역은 최대 하나이고 스캔 영역(nmsc:scannedBy 가 있는 영역)이어야 한다" ] .
+
 nmsc:AlgorithmTemporalBehaviourShape a sh:NodeShape ;
     sh:targetSubjectsOf nmsc:imposesTemporalRelation ;
     sh:property [
@@ -857,15 +952,15 @@ nmsc:CimDedicatedShape a sh:NodeShape ;
 # ============================================================================
 # 산출물 공간 해상도·산출 주기
 #   DCAT 3 의 dcat:spatialResolutionInMeters(치역 xsd:decimal)·dcat:temporalResolution(치역 xsd:duration) — 둘 다 rdfs:domain 없음(원문).
-#   여기서는 주어(산출물 개념)·값 꼴·개수만 본다. 이름의 숫자('(2분 간격)' 등)와의 대조는 어휘 생성 단계의 검증기가 한다.
+#   여기서는 주어(산출물 개념 — 또는 영역별 격자 간격을 둔 산출물 처리 영역 노드)·값 꼴·개수만 본다. 이름의 숫자('(2분 간격)' 등)와의 대조는 어휘 생성 단계의 검증기가 한다.
 #   전체 IRI 로 적는다 — 이 파일 머리의 접두사 선언을 건드리지 않아 다른 절과 합치기 쉽다.
 # ============================================================================
 nmsc:ProductResolutionShape a sh:NodeShape ;
     sh:targetSubjectsOf <http://www.w3.org/ns/dcat#spatialResolutionInMeters> , <http://www.w3.org/ns/dcat#temporalResolution> ;
-    sh:property [
-        sh:path skos:inScheme ;
-        sh:hasValue <https://w3id.org/nmsc/scheme/product> ;
-        sh:message "dcat:spatialResolutionInMeters·dcat:temporalResolution 은 산출물(scheme/product) 개념에만 쓴다" ] ;
+    sh:or (
+        [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/product> ]
+        [ sh:class nmsc:ProductCoverage ] ) ;
+    sh:message "dcat:spatialResolutionInMeters·dcat:temporalResolution 은 산출물(scheme/product) 개념과 산출물 처리 영역 노드(nmsc:ProductCoverage — 영역별 격자 간격만)에만 쓴다" ;
     sh:property [
         sh:path <http://www.w3.org/ns/dcat#spatialResolutionInMeters> ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
         sh:minExclusive 0 ;
