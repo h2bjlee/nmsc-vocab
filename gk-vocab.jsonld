@@ -138,17 +138,17 @@
    ],
    "owl:versionIRI": [
     {
-     "@id": "nmsc:0.31.0/"
+     "@id": "nmsc:0.32.0/"
     }
    ],
    "owl:priorVersion": [
     {
-     "@id": "nmsc:0.30.0/"
+     "@id": "nmsc:0.31.0/"
     }
    ],
    "owl:versionInfo": [
     {
-     "@value": "0.31.0"
+     "@value": "0.32.0"
     }
    ],
    "rdfs:comment": [
