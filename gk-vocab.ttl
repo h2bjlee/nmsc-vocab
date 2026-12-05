@@ -56,6 +56,8 @@
 @prefix pcov:  <https://w3id.org/nmsc/product-coverage/> .
 @prefix tl:    <https://w3id.org/nmsc/observation-timeline/> .
 @prefix tlsc:  <https://w3id.org/nmsc/timeline-scene/> .
+@prefix gproj: <https://w3id.org/nmsc/grid-projection/> .
+@prefix agrid: <https://w3id.org/nmsc/area-grid/> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
 @prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
 @prefix dct:   <http://purl.org/dc/terms/> .
@@ -73,7 +75,7 @@
 @prefix ssn:   <http://www.w3.org/ns/ssn/> .
 
 # ============================================================================
-# GK series controlled vocabulary (SKOS/OWL) — 0.32.0
+# GK series controlled vocabulary (SKOS/OWL) — 0.33.0
 # 국가기상위성센터(NMSC) 1단계 산출물
 #
 # 출처: WMO OSCAR/Space REST API v1 및 NASA GCMD KMS 2026-11-10 수집,
@@ -91,9 +93,9 @@
     dct:license <https://www.kogl.or.kr/info/licenseType1.do> ;
     dct:rights "공공누리 제1유형(출처표시). 출처: 국가기상위성센터(NMSC) 위성 어휘"@ko ;
     dct:source <https://space.oscar.wmo.int/> , <https://cmr.earthdata.nasa.gov/kms/> , <http://qudt.org/> ;
-    owl:versionIRI <https://w3id.org/nmsc/0.32.0/> ;
-    owl:priorVersion <https://w3id.org/nmsc/0.31.0/> ;
-    owl:versionInfo "0.32.0" ;
+    owl:versionIRI <https://w3id.org/nmsc/0.33.0/> ;
+    owl:priorVersion <https://w3id.org/nmsc/0.32.0/> ;
+    owl:versionInfo "0.33.0" ;
     rdfs:comment "위성과 탑재체의 탑재 관계는 SKOS의 범위가 아니다. nmsc:carries/nmsc:carriedBy는 nmsc:Deployment에서 도출한 단축 경로이며, 3단계에서 sosa:hosts/sosa:isHostedBy로 대체한다."@ko , "The carrying relation between satellites and payloads is outside the scope of SKOS. nmsc:carries/nmsc:carriedBy are shortcuts derived from nmsc:Deployment, to be replaced by sosa:hosts/sosa:isHostedBy in stage 3."@en .
 
 # ----------------------------------------------------------------------------
@@ -920,7 +922,15 @@ nmsc:splitOverlapChecked a owl:DatatypeProperty ;
     dct:source "실행 계보 기록 설계 — 이름은 NMSC 위성 어휘의 판단(2026-11-15 확정)"@ko .
 nmsc:ProductCoverage a owl:Class ;
     rdfs:label "산출물 처리 영역"@ko , "Product coverage"@en ;
-    rdfs:comment "산출물(유형) 하나 × 처리 영역 하나를 묶는 n항 관계 노드(운용·개발 분담·관측 능력·소프트웨어 설치·알고리즘 출력·알고리즘 입력과 같은 형상). 한쪽은 nmsc:coverageProduct(→ 산출물 개념), 다른 쪽은 nmsc:processingArea(→ 영역 개념), 축은 원천 스캔 영역 nmsc:sourceScanArea(0..1)와 그 영역의 격자 간격 dcat:spatialResolutionInMeters(0..1 — 영역마다 간격이 달라 산출물 수준 값을 비운 경우만), 근거는 dct:source. 처리 영역은 산출물 파일 속성 processing_area, 원천 스캔 영역은 observation_mode 에 해당한다 — 예를 들어 동아시아 영역 산출물을 전구 관측 자료에서 잘라 만들면 처리 영역은 동아시아, 원천 스캔 영역은 전구다. 원천 스캔 영역을 확인하지 못했으면 비운다."@ko , "An n-ary relation node that links one product (type) with one processing area (same shape as deployment, development responsibility, observing capability, software installation, algorithm output and algorithm input). One side is nmsc:coverageProduct (→ product concept), the other is nmsc:processingArea (→ area concept); the axes are the source scan area nmsc:sourceScanArea (0..1) and the grid spacing in that area dcat:spatialResolutionInMeters (0..1 — only when the product-level value was left empty because the spacing differs by area); the basis is dct:source. The processing area corresponds to the product file attribute processing_area and the source scan area to observation_mode — for example, when an East Asia area product is made by cutting Full Disk observations, the processing area is East Asia and the source scan area is Full Disk. The source scan area is left empty when it has not been confirmed."@en ;
+    rdfs:comment "산출물(유형) 하나 × 처리 영역 하나를 묶는 n항 관계 노드(운용·개발 분담·관측 능력·소프트웨어 설치·알고리즘 출력·알고리즘 입력과 같은 형상). 한쪽은 nmsc:coverageProduct(→ 산출물 개념), 다른 쪽은 nmsc:processingArea(→ 영역 개념), 축은 원천 스캔 영역 nmsc:sourceScanArea(0..1)와 그 영역의 격자 간격 dcat:spatialResolutionInMeters(0..1 — 영역마다 간격이 달라 산출물 수준 값을 비운 경우만)와 영역 격자 nmsc:coverageGrid(0..1), 근거는 dct:source. 처리 영역은 산출물 파일 속성 processing_area, 원천 스캔 영역은 observation_mode 에 해당한다 — 예를 들어 동아시아 영역 산출물을 전구 관측 자료에서 잘라 만들면 처리 영역은 동아시아, 원천 스캔 영역은 전구다. 원천 스캔 영역을 확인하지 못했으면 비운다."@ko , "An n-ary relation node that links one product (type) with one processing area (same shape as deployment, development responsibility, observing capability, software installation, algorithm output and algorithm input). One side is nmsc:coverageProduct (→ product concept), the other is nmsc:processingArea (→ area concept); the axes are the source scan area nmsc:sourceScanArea (0..1) and the grid spacing in that area dcat:spatialResolutionInMeters (0..1 — only when the product-level value was left empty because the spacing differs by area) and the area grid nmsc:coverageGrid (0..1); the basis is dct:source. The processing area corresponds to the product file attribute processing_area and the source scan area to observation_mode — for example, when an East Asia area product is made by cutting Full Disk observations, the processing area is East Asia and the source scan area is Full Disk. The source scan area is left empty when it has not been confirmed."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:GridProjection a owl:Class ;
+    rdfs:label "격자 투영"@ko , "Grid projection"@en ;
+    rdfs:comment "영역 격자가 쓰는 지도 투영과 그 매개변수. 투영 종류는 nmsc:gridMappingName(CF grid_mapping_name 값), 매개변수는 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성 (원점 위도·경도, 위성 높이, 쓸기 축, 타원체 장반경·단반경, 표준위도, 중앙 경선, 동향·북향 가산값)으로 적는다. 투영 하나를 여러 영역 격자가 함께 쓴다."@ko , "The map projection used by area grids, with its parameters. The projection type is nmsc:gridMappingName (a CF grid_mapping_name value); the parameters are recorded with properties named after the CF 1.7 Appendix F grid_mapping attributes (latitude and longitude of origin, satellite height, sweep axis, ellipsoid semi-major and semi-minor axes, standard parallels, central meridian, false easting and northing). One projection is shared by several area grids."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:AreaGrid a owl:Class ;
+    rdfs:label "영역 격자"@ko , "Area grid"@en ;
+    rdfs:comment "영역 하나 × 격자 투영 하나 × 격자 간격 하나를 묶는 n항 관계 노드 — 같은 영역이라도 투영과 격자 간격에 따라 격자가 여럿이다. 한쪽은 nmsc:gridArea(→ 영역 개념), 다른 쪽은 nmsc:gridProjection(→ 격자 투영), 축은 공칭 격자 간격 dcat:spatialResolutionInMeters, 크기는 nmsc:gridColumns·nmsc:gridLines, 근거는 dct:source. 정지궤도 격자는 열·행 축척 계수와 영상 중심 위치값(COFF·LOFF)을, 람베르트 정각원추 격자는 왼쪽 위 화소 중심 좌표를 둔다. 다른 격자 안의 창으로 정의된 격자는 nmsc:windowOfGrid 와 첫 열·행을 둔다."@ko , "An n-ary relation node that ties one area × one grid projection × one grid spacing — the same area can have several grids depending on projection and spacing. One side is nmsc:gridArea (→ area concept), the other nmsc:gridProjection (→ grid projection); the axis is the nominal grid spacing dcat:spatialResolutionInMeters, the size is nmsc:gridColumns and nmsc:gridLines, and the basis is dct:source. A geostationary grid carries the column and line scale factors and image centre offsets (COFF, LOFF); a Lambert conformal conic grid carries the coordinates of the upper-left pixel centre. A grid defined as a window within another grid carries nmsc:windowOfGrid and its first column and line."@en ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
 nmsc:TimelineScene a owl:Class ;
     rdfs:label "관측 계획 장면"@ko , "Observation timeline scene"@en ;
@@ -985,6 +995,155 @@ nmsc:sourceScanArea a owl:ObjectProperty ;
     rdfs:label "원천 스캔 영역"@ko , "source scan area"@en ;
     rdfs:domain nmsc:ProductCoverage ;
     rdfs:comment "산출물 처리 영역 노드에서 그 산출물을 만든 관측 자료의 스캔 영역(최대 하나, 스캔 영역만). 처리 영역과 같을 수도 있다(확장 국지 영역 관측 자료로 확장 국지 영역 산출물을 만든 경우)."@ko , "In a product coverage node, the scan area of the observation data from which the product was made (at most one, scan areas only). It may be the same as the processing area (when an Extended Local Area product is made from Extended Local Area observations)."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:coverageGrid a owl:ObjectProperty ;
+    rdfs:label "처리 영역 격자"@ko , "coverage grid"@en ;
+    rdfs:domain nmsc:ProductCoverage ;
+    rdfs:range nmsc:AreaGrid ;
+    rdfs:comment "산출물 처리 영역 노드에서 그 산출물 자료가 놓인 영역 격자(최대 하나, 격자의 영역은 처리 영역과 같다) — 운영 산출물 파일의 격자 매핑과 배열 크기로 확인한 것만 있다."@ko , "The area grid on which the product data of a product coverage node lie (at most one; the grid's area is the same as the processing area) — present only where confirmed from the grid mapping and array size of operational product files."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:gridMappingName a owl:DatatypeProperty ;
+    rdfs:label "격자 매핑 이름"@ko , "grid mapping name"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:string ;
+    rdfs:comment "격자 투영의 종류 — CF 1.7 부록 F 의 grid_mapping_name 값(geostationary·lambert_conformal_conic 등)."@ko , "The kind of grid projection — a CF 1.7 Appendix F grid_mapping_name value (geostationary, lambert_conformal_conic, etc.)."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:latitudeOfProjectionOrigin a owl:DatatypeProperty ;
+    rdfs:label "투영 원점 위도"@ko , "latitude of projection origin"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영 원점의 위도(도) — CF 1.7 부록 F 의 latitude_of_projection_origin."@ko , "The latitude of the projection origin (degrees) — CF 1.7 Appendix F latitude_of_projection_origin."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:longitudeOfProjectionOrigin a owl:DatatypeProperty ;
+    rdfs:label "투영 원점 경도"@ko , "longitude of projection origin"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영 원점의 경도(도) — CF 1.7 부록 F 의 longitude_of_projection_origin. 정지궤도 투영에서는 위성 직하점 경도다."@ko , "The longitude of the projection origin (degrees) — CF 1.7 Appendix F longitude_of_projection_origin. In a geostationary projection it is the sub-satellite longitude."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:perspectivePointHeight a owl:DatatypeProperty ;
+    rdfs:label "시점 높이"@ko , "perspective point height"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "정지궤도 투영에서 지구 타원체 면부터 위성까지의 거리(m) — CF 1.7 부록 F 의 perspective_point_height. 지구 중심부터의 거리는 여기에 장반경을 더한 값이다."@ko , "In a geostationary projection, the distance from the surface of the Earth ellipsoid to the satellite (m) — CF 1.7 Appendix F perspective_point_height. The distance from the centre of the Earth is this value plus the semi-major axis."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:sweepAngleAxis a owl:DatatypeProperty ;
+    rdfs:label "쓸기 축"@ko , "sweep angle axis"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:string ;
+    rdfs:comment "정지궤도 투영에서 탑재체가 쓸어 가는 축(x 또는 y) — CF 1.7 부록 F 의 sweep_angle_axis."@ko , "In a geostationary projection, the axis the instrument sweeps (x or y) — CF 1.7 Appendix F sweep_angle_axis."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:semiMajorAxis a owl:DatatypeProperty ;
+    rdfs:label "장반경"@ko , "semi-major axis"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영이 쓰는 지구 타원체의 장반경(m) — CF 1.7 부록 F 의 semi_major_axis."@ko , "The semi-major axis of the Earth ellipsoid used by the projection (m) — CF 1.7 Appendix F semi_major_axis."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:semiMinorAxis a owl:DatatypeProperty ;
+    rdfs:label "단반경"@ko , "semi-minor axis"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영이 쓰는 지구 타원체의 단반경(m) — CF 1.7 부록 F 의 semi_minor_axis."@ko , "The semi-minor axis of the Earth ellipsoid used by the projection (m) — CF 1.7 Appendix F semi_minor_axis."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:standardParallel a owl:DatatypeProperty ;
+    rdfs:label "표준위도"@ko , "standard parallel"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "원추 투영의 표준위도(도, 값 1~2개) — CF 1.7 부록 F 의 standard_parallel."@ko , "A standard parallel of a conic projection (degrees, one or two values) — CF 1.7 Appendix F standard_parallel."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:longitudeOfCentralMeridian a owl:DatatypeProperty ;
+    rdfs:label "중앙 경선"@ko , "longitude of central meridian"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영의 중앙 경선 경도(도) — CF 1.7 부록 F 의 longitude_of_central_meridian."@ko , "The longitude of the central meridian of the projection (degrees) — CF 1.7 Appendix F longitude_of_central_meridian."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:falseEasting a owl:DatatypeProperty ;
+    rdfs:label "동향 가산값"@ko , "false easting"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영 좌표의 동향 가산값(m) — CF 1.7 부록 F 의 false_easting."@ko , "The false easting of the projection coordinates (m) — CF 1.7 Appendix F false_easting."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:falseNorthing a owl:DatatypeProperty ;
+    rdfs:label "북향 가산값"@ko , "false northing"@en ;
+    rdfs:domain nmsc:GridProjection ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영 좌표의 북향 가산값(m) — CF 1.7 부록 F 의 false_northing."@ko , "The false northing of the projection coordinates (m) — CF 1.7 Appendix F false_northing."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:gridArea a owl:ObjectProperty ;
+    rdfs:label "격자의 영역"@ko , "grid area"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:comment "영역 격자 노드의 영역(정확히 하나)."@ko , "The area of an area grid node (exactly one)."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:gridProjection a owl:ObjectProperty ;
+    rdfs:label "격자의 투영"@ko , "grid projection"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range nmsc:GridProjection ;
+    rdfs:comment "영역 격자 노드의 격자 투영(정확히 하나)."@ko , "The grid projection of an area grid node (exactly one)."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:gridColumns a owl:DatatypeProperty ;
+    rdfs:label "격자 열 수"@ko , "grid columns"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:comment "영역 격자의 열(동서 방향 화소) 수."@ko , "The number of columns (pixels in the east–west direction) of an area grid."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:gridLines a owl:DatatypeProperty ;
+    rdfs:label "격자 행 수"@ko , "grid lines"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:comment "영역 격자의 행(남북 방향 화소) 수."@ko , "The number of lines (pixels in the north–south direction) of an area grid."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:columnScaleFactor a owl:DatatypeProperty ;
+    rdfs:label "열 축척 계수"@ko , "column scale factor"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "정지궤도 격자의 열 축척 계수(CFAC) — 주사각을 열 번호로 바꾸는 계수. GK-2A 파일 속성 cfac·column_scale_factor 에 해당한다."@ko , "The column scale factor (CFAC) of a geostationary grid — the factor that converts scan angle into column number. It corresponds to the GK-2A file attributes cfac and column_scale_factor."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:lineScaleFactor a owl:DatatypeProperty ;
+    rdfs:label "행 축척 계수"@ko , "line scale factor"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "정지궤도 격자의 행 축척 계수(LFAC) — 주사각을 행 번호로 바꾸는 계수. GK-2A 파일 속성 lfac·line_scale_factor 에 해당한다."@ko , "The line scale factor (LFAC) of a geostationary grid — the factor that converts scan angle into line number. It corresponds to the GK-2A file attributes lfac and line_scale_factor."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:columnOffset a owl:DatatypeProperty ;
+    rdfs:label "열 위치값"@ko , "column offset"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "정지궤도 격자의 열 위치값(COFF) — 위성 직하점 방향이 놓이는 열 번호. GK-2A 파일 속성 coff·column_offset 에 해당한다."@ko , "The column offset (COFF) of a geostationary grid — the column number at which the sub-satellite direction falls. It corresponds to the GK-2A file attributes coff and column_offset."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:lineOffset a owl:DatatypeProperty ;
+    rdfs:label "행 위치값"@ko , "line offset"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "정지궤도 격자의 행 위치값(LOFF) — 위성 직하점 방향이 놓이는 행 번호. GK-2A 파일 속성 loff·line_offset 에 해당한다."@ko , "The line offset (LOFF) of a geostationary grid — the line number at which the sub-satellite direction falls. It corresponds to the GK-2A file attributes loff and line_offset."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:upperLeftEasting a owl:DatatypeProperty ;
+    rdfs:label "왼쪽 위 동향 좌표"@ko , "upper-left easting"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영 좌표 격자에서 왼쪽 위 화소 중심의 동향 좌표(m)."@ko , "The easting of the upper-left pixel centre of a projected-coordinate grid (m)."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:upperLeftNorthing a owl:DatatypeProperty ;
+    rdfs:label "왼쪽 위 북향 좌표"@ko , "upper-left northing"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "투영 좌표 격자에서 왼쪽 위 화소 중심의 북향 좌표(m)."@ko , "The northing of the upper-left pixel centre of a projected-coordinate grid (m)."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:windowOfGrid a owl:ObjectProperty ;
+    rdfs:label "창의 바탕 격자"@ko , "window of grid"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range nmsc:AreaGrid ;
+    rdfs:comment "이 격자가 다른 격자 안의 창(같은 투영·격자 간격의 부분 범위)으로 정의되었을 때 그 바탕 격자. 창의 위치는 nmsc:firstColumn·nmsc:firstLine 이다."@ko , "When this grid is defined as a window within another grid (a sub-range with the same projection and grid spacing), that base grid. The position of the window is given by nmsc:firstColumn and nmsc:firstLine."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:firstColumn a owl:DatatypeProperty ;
+    rdfs:label "창의 첫 열"@ko , "first column"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:comment "창 격자의 첫 열이 바탕 격자에서 몇 번째 열인지(1부터)."@ko , "Which column of the base grid is the first column of the window grid (counting from 1)."@en ;
+    dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
+nmsc:firstLine a owl:DatatypeProperty ;
+    rdfs:label "창의 첫 행"@ko , "first line"@en ;
+    rdfs:domain nmsc:AreaGrid ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:comment "창 격자의 첫 행이 바탕 격자에서 몇 번째 행인지(1부터)."@ko , "Which line of the base grid is the first line of the window grid (counting from 1)."@en ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko .
 
 # ----------------------------------------------------------------------------
@@ -1292,7 +1451,7 @@ nmsc:sourceScanArea a owl:ObjectProperty ;
 <https://w3id.org/nmsc/scheme/area> a skos:ConceptScheme ;
     dct:title "GK-2A 관측·산출 영역"@ko , "GK-2A observation and processing areas"@en ;
     skos:scopeNote "국가기상위성센터가 GK-2A 관측·산출물 처리에 쓰는 영역. 스캔 영역(전구·확장 국지 영역·국지 영역)은 AMI 가 따로 관측하는 지구 관측 장면이고, 처리 전용 영역(한국·동아시아·MAPLE 동아시아)은 처리 설정에서 전구 격자 안의 창으로 정의한 영역이다. 영역 이름과 좌표는 국가기상위성센터가 정한 것이라 다른 기관의 같은 이름 영역과 같은 대상이 아니다 — 외부 영역과 잇지 않는다. 같은 FD 라도 위성의 궤도 경도에 따라 실제 범위가 다르므로 영역은 위성마다 따로 둔다. 산출물이 어느 영역에서 만들어지는지는 산출물 × 처리 영역 노드(nmsc:ProductCoverage)에 적는다. 스캔 영역은 모두 싣고, 처리 전용 영역은 쓰는 것만 싣는다."@ko , "Areas used by NMSC for GK-2A observation and product processing. Scan areas (Full Disk, Extended Local Area, Local Area) are Earth observation scenes the AMI observes separately; processing-only areas (Korea, East Asia, East Asia for MAPLE) are areas defined in the processing configuration as windows within the Full Disk grid. Area names and coordinates are set by NMSC, so they are not the same thing as areas of the same name at other agencies — they are not linked to external areas. Even for FD the actual extent depends on the satellite's orbital longitude, so areas are kept per satellite. Which area a product is made in is recorded in the product × processing area node (nmsc:ProductCoverage). All scan areas are included; processing-only areas are included only when in use."@en ;
-    nmsc:coverageNote "좌표·격자(전구 격자 안 창의 열·행 범위, 람베르트 정각원추 격자 크기)는 아직 싣지 않았다 — 영역 하나에 투영·해상도별 격자가 여럿이라 다음 단계에서 영역 × 투영 × 해상도 노드로 싣는다. 뜻을 확인하지 못한 처리 영역 TP 는 넣지 않았다. AMI 관측 장면 가운데 지구 영역이 아닌 태양 보정(I2)·달(I9)은 넣지 않았다."@ko ;
+    nmsc:coverageNote "영역의 격자(투영·격자 간격·크기·위치)는 영역 개념에 두지 않고 영역 격자 노드(nmsc:AreaGrid)에 적는다 — 영역 하나에 투영·격자 간격별 격자가 여럿이다. 격자 노드는 처리 설정·운영 파일 속성으로 확인한 것만 있다(람베르트 정각원추 1·0.5 km 격자와 KO·EA·MP 의 1·0.5 km 정지궤도 격자는 없다). 위경도 경계로 정의된 영역은 원문에 없다. 뜻을 확인하지 못한 처리 영역 TP 는 넣지 않았다. AMI 관측 장면 가운데 지구 영역이 아닌 태양 보정(I2)·달(I9)은 넣지 않았다."@ko ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
     dct:created "2026-12-01"^^xsd:date .
 
@@ -21367,7 +21526,7 @@ area:gk-2a-ko a skos:Concept ;
     skos:definition "A processing area around Korea defined by NMSC for producing GK-2A products. It is not separately observed; the processing configuration defines it as a window within the Full Disk (FD) 2 km grid."@en ;
     skos:editorialNote "한국어 대표 라벨은 처리 설정 파일의 영문 이름을 옮긴 것이다 — 번역 검토 전"@ko ;
     nmsc:definedWithinArea area:gk-2a-fd ;
-    skos:note "산출물 파일은 이 영역을 람베르트 정각원추 2 km 격자(900×900)로도 낸다 — 격자 정의는 다음 단계. 일부 산출물은 KO 를 ELA 자료에서 잘라 쓴다(산출물별 원천은 nmsc:ProductCoverage 의 원천 스캔 영역)."@ko ;
+    skos:note "산출물 파일은 이 영역을 람베르트 정각원추 2 km 격자(900×900)로도 낸다 — 격자는 영역 격자 노드(nmsc:AreaGrid)에 적는다. 일부 산출물은 KO 를 ELA 자료에서 잘라 쓴다(산출물별 원천은 nmsc:ProductCoverage 의 원천 스캔 영역)."@ko ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
     dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 KO 를 FD 에서 잘라 내는 산출 영역(FD 2 km 격자의 열 2251–3150, 행 578–1277, 900×700)으로 정의한 것을 확인했다(2026-12-01). 정규 관측 영역이 FD·LA·ELA 셋뿐인 것은 위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 확인했다"@ko .
 
@@ -21380,7 +21539,7 @@ area:gk-2a-ea a skos:Concept ;
     skos:definition "A processing area over East Asia defined by NMSC for producing GK-2A products. It is not separately observed; the processing configuration defines it as a window within the Full Disk (FD) 2 km grid."@en ;
     skos:editorialNote "한국어 대표 라벨은 처리 설정 파일의 영문 이름을 옮긴 것이다 — 번역 검토 전"@ko ;
     nmsc:definedWithinArea area:gk-2a-fd ;
-    skos:note "산출물 파일은 이 영역을 람베르트 정각원추 2 km 격자(3000×2600)로도 낸다 — 격자 정의는 다음 단계."@ko ;
+    skos:note "산출물 파일은 이 영역을 람베르트 정각원추 2 km 격자(3000×2600)로도 낸다 — 격자는 영역 격자 노드(nmsc:AreaGrid)에 적는다."@ko ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
     dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 EA 를 FD 에서 잘라 내는 산출 영역(FD 2 km 격자의 열 1110–4309, 행 305–2304, 3200×2000)으로 정의한 것을 확인했다(2026-12-01)"@ko .
 
@@ -21404,7 +21563,9 @@ pcov:cloud-detection--gk-2a-ela a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:cloud-detection ;
     nmsc:processingArea area:gk-2a-ela ;
     nmsc:sourceScanArea area:gk-2a-ela ;
+    nmsc:coverageGrid agrid:gk-2a-ela--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 1200×1900(행×열)"@ko ;
     dct:source "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:cloud-detection--gk-2a-fd a nmsc:ProductCoverage ;
@@ -21412,8 +21573,10 @@ pcov:cloud-detection--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:cloud-detection ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     skos:note "분석 자료는 FD 를 돌리지 않는다고 적었으나 운영 표본 파일(2026-10-20 관측)에 FD 산출물이 있다"@ko ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인)"@ko .
 
 pcov:cloud-top-height--gk-2a-fd a nmsc:ProductCoverage ;
@@ -21477,7 +21640,9 @@ pcov:daytime-cloud-optical-thickness--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:daytime-cloud-optical-thickness ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일"@ko .
 
 pcov:daytime-cloud-optical-thickness--gk-2a-ela a nmsc:ProductCoverage ;
@@ -21492,7 +21657,9 @@ pcov:cloud-effective-radius--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:cloud-effective-radius ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일"@ko .
 
 pcov:cloud-effective-radius--gk-2a-ela a nmsc:ProductCoverage ;
@@ -21507,7 +21674,9 @@ pcov:liquid-water-path--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:liquid-water-path ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일"@ko .
 
 pcov:liquid-water-path--gk-2a-ela a nmsc:ProductCoverage ;
@@ -21522,7 +21691,9 @@ pcov:ice-water-path--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:ice-water-path ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다 — 같은 DCOEW 파일"@ko .
 
 pcov:ice-water-path--gk-2a-ela a nmsc:ProductCoverage ;
@@ -21688,7 +21859,9 @@ pcov:ocean-front--gk-2a-ea a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:ocean-front ;
     nmsc:processingArea area:gk-2a-ea ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-ea--lcc-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=lambert_conformal_conic, 배열 2600×3000(행×열)"@ko ;
     dct:source "처리 영역 EA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=EA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:vessel-icing--gk-2a-ea a nmsc:ProductCoverage ;
@@ -21696,7 +21869,9 @@ pcov:vessel-icing--gk-2a-ea a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:vessel-icing ;
     nmsc:processingArea area:gk-2a-ea ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-ea--lcc-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=lambert_conformal_conic, 배열 2600×3000(행×열)"@ko ;
     dct:source "처리 영역 EA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=EA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:air-sea-temperature-difference--gk-2a-ko a nmsc:ProductCoverage ;
@@ -21711,7 +21886,9 @@ pcov:sea-surface-current--gk-2a-fd a nmsc:ProductCoverage ;
     rdfs:label "해류 × GK-2A 전구(FD)"@ko ;
     nmsc:coverageProduct prod:sea-surface-current ;
     nmsc:processingArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:multi-satellite-sst--gk-2a-fd a nmsc:ProductCoverage ;
@@ -21719,7 +21896,9 @@ pcov:multi-satellite-sst--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:multi-satellite-sst ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:sst--gk-2a-fd a nmsc:ProductCoverage ;
@@ -21727,7 +21906,9 @@ pcov:sst--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:sst ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:sst-composite--gk-2a-fd a nmsc:ProductCoverage ;
@@ -21837,7 +22018,9 @@ pcov:snow-cover--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:snow-cover ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:sea-ice--gk-2a-fd a nmsc:ProductCoverage ;
@@ -21845,7 +22028,9 @@ pcov:sea-ice--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:sea-ice ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:overshooting-top--gk-2a-ela a nmsc:ProductCoverage ;
@@ -22005,16 +22190,20 @@ pcov:ai-atmospheric-instability--gk-2a-ela a nmsc:ProductCoverage ;
     rdfs:label "대기안정도(기계학습 추정) × GK-2A 확장 국지 영역(ELA)"@ko ;
     nmsc:coverageProduct prod:ai-atmospheric-instability ;
     nmsc:processingArea area:gk-2a-ela ;
+    nmsc:coverageGrid agrid:gk-2a-ela--geos-2km ;
     skos:note "원천 스캔 영역은 비워 둔다: 파일 속성은 ELA 관측이라 적었으나 위성자료처리 모델러는 FD 입력을 ELA 창으로 잘라 쓴다고 보았다(2026-11-30) — 담당자 확인 필요"@ko ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 1200×1900(행×열)"@ko ;
     dct:source "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:ai-total-precipitable-water--gk-2a-ela a nmsc:ProductCoverage ;
     rdfs:label "가강수량(기계학습 추정) × GK-2A 확장 국지 영역(ELA)"@ko ;
     nmsc:coverageProduct prod:ai-total-precipitable-water ;
     nmsc:processingArea area:gk-2a-ela ;
+    nmsc:coverageGrid agrid:gk-2a-ela--geos-2km ;
     skos:note "원천 스캔 영역은 비워 둔다: 파일 속성은 ELA 관측이라 적었으나 위성자료처리 모델러는 FD 입력을 ELA 창으로 잘라 쓴다고 보았다(2026-11-30) — 담당자 확인 필요"@ko ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 1200×1900(행×열)"@ko ;
     dct:source "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:aerosol-detection--gk-2a-fd a nmsc:ProductCoverage ;
@@ -22022,7 +22211,9 @@ pcov:aerosol-detection--gk-2a-fd a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:aerosol-detection ;
     nmsc:processingArea area:gk-2a-fd ;
     nmsc:sourceScanArea area:gk-2a-fd ;
+    nmsc:coverageGrid agrid:gk-2a-fd--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 5500×5500(행×열)"@ko ;
     dct:source "처리 영역 FD 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=FD·processing_area=FD(2026-12-01 확인)"@ko .
 
 pcov:aerosol-detection--gk-2a-ela a nmsc:ProductCoverage ;
@@ -22030,7 +22221,9 @@ pcov:aerosol-detection--gk-2a-ela a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:aerosol-detection ;
     nmsc:processingArea area:gk-2a-ela ;
     nmsc:sourceScanArea area:gk-2a-ela ;
+    nmsc:coverageGrid agrid:gk-2a-ela--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 1200×1900(행×열)"@ko ;
     dct:source "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인)"@ko .
 
 pcov:aerosol-optical-depth--gk-2a-fd a nmsc:ProductCoverage ;
@@ -22045,7 +22238,9 @@ pcov:aerosol-optical-depth--gk-2a-ela a nmsc:ProductCoverage ;
     nmsc:coverageProduct prod:aerosol-optical-depth ;
     nmsc:processingArea area:gk-2a-ela ;
     nmsc:sourceScanArea area:gk-2a-ela ;
+    nmsc:coverageGrid agrid:gk-2a-ela--geos-2km ;
     dct:source "관측 영역 모형: 어휘 관리자 결정(2026-12-01) — 스캔 영역과 처리 영역을 나누고, 산출물마다 처리 영역·원천 스캔 영역을 노드로 적는다"@ko ;
+    dct:source "격자 근거: 운영 산출물 표본 파일(2026-12-05 읽음)의 격자 매핑 grid_mapping_name=geostationary, 배열 1200×1900(행×열)"@ko ;
     dct:source "처리 영역 ELA 근거: 운영 산출물 표본 파일의 전역 속성 observation_mode=ELA·processing_area=ELA(2026-12-01 확인); 분석 자료에서 이 영역의 자료를 확인했다"@ko .
 
 pcov:dust-optical-depth--gk-2a-fd a nmsc:ProductCoverage ;
@@ -22164,6 +22359,232 @@ tlsc:gk-2a-ami-operational--gk-2a-la a nmsc:TimelineScene ;
     nmsc:scansPerCycle "5"^^xsd:positiveInteger ;
     dct:source "관측 계획 모형: 어휘 관리자 결정(2026-12-01) — 관측 계획을 영역과 다른 축의 개념으로 두고, 계획 × 스캔 영역 × 주기당 관측 횟수를 노드로 적는다"@ko ;
     dct:source "위성자료처리 모델러의 GK-2A AMI 정규 관측 일정 기록(비공개, 2026-10-21)에서 10분 주기마다 LA 5회(120초 간격)를 확인했다"@ko .
+
+# ----------------------------------------------------------------------------
+# 12n. 격자 투영 (2개) 과 영역 × 투영 × 격자 간격 노드 nmsc:AreaGrid (13개)
+# ----------------------------------------------------------------------------
+
+gproj:gk-2a-geos a nmsc:GridProjection ;
+    rdfs:label "GK-2A AMI 정지궤도 고정 격자 투영"@ko , "GK-2A AMI geostationary fixed grid projection"@en ;
+    nmsc:gridMappingName "geostationary" ;
+    nmsc:latitudeOfProjectionOrigin "0"^^xsd:decimal ;
+    nmsc:longitudeOfProjectionOrigin "128.2"^^xsd:decimal ;
+    nmsc:perspectivePointHeight "35785863"^^xsd:decimal ;
+    nmsc:semiMajorAxis "6378137"^^xsd:decimal ;
+    nmsc:semiMinorAxis "6356752.3"^^xsd:decimal ;
+    nmsc:sweepAngleAxis "x" ;
+    rdfs:seeAlso <https://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.html#_geostationary_projection> ;
+    skos:note "운영 산출물 파일의 투영 변수는 위성 높이를 35785864, 단반경을 6356752.5 로 적는다 — 단정도 실수로 저장하면서 생긴 끝자리 차이로 보고 처리 설정·L1B 값을 따른다. 위도·경도 원점은 CF 1.7 부록 F 의 latitude_of_projection_origin·longitude_of_projection_origin, 위성 높이는 perspective_point_height(타원체 면까지의 거리)에 해당한다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 투영 원점 위도 0·경도 128.2°, 위성 높이 35,785.863 km, 타원체 장반경 6,378.137 km·단반경 6,356.7523 km 를 확인했다(2026-12-05). GK-2A AMI L1B 운영 표본 파일(FD 2 km 2026-09-26, FD 1 km·ELA 2 km·LA 2 km 2026-10-20, FD 0.5 km 2026-09-28)의 전역 속성 projection_type=GEOS, 위성 직하 경도 2.2375121 rad(128.2°), 지구 중심에서 위성까지 42,164 km(타원체 면에서 35,785.863 km), 장반경 6,378,137 m·단반경 6,356,752.3 m 가 같다. 쓸기 축(x)은 운영 산출물 표본 파일(에어로졸탐지 ELA 2026-10-20)의 투영 변수 속성 sweep_angle_axis 로 확인했다"@ko .
+
+gproj:gk-2a-lcc a nmsc:GridProjection ;
+    rdfs:label "GK-2A 산출물 람베르트 정각원추 투영"@ko , "GK-2A product Lambert conformal conic projection"@en ;
+    nmsc:gridMappingName "lambert_conformal_conic" ;
+    nmsc:latitudeOfProjectionOrigin "38"^^xsd:decimal ;
+    nmsc:standardParallel "30"^^xsd:decimal , "60"^^xsd:decimal ;
+    nmsc:longitudeOfCentralMeridian "126"^^xsd:decimal ;
+    nmsc:falseEasting "0"^^xsd:decimal ;
+    nmsc:falseNorthing "0"^^xsd:decimal ;
+    rdfs:seeAlso <https://cfconventions.org/Data/cf-conventions/cf-conventions-1.7/cf-conventions.html#_lambert_conformal> ;
+    skos:note "표본 파일은 이 투영의 지구 타원체(또는 구 반경)를 적지 않는다 — 확인하지 못해 비운다. 파일 속성 이름(standard_parallel1·standard_parallel2·origin_latitude·central_meridian)은 CF 1.7 부록 F 의 standard_parallel(값 1~2개)·latitude_of_projection_origin·longitude_of_central_meridian 과 이름이 다르다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "GK-2A 운영 산출물 표본 파일의 투영 속성에서 람베르트 정각원추 투영, 표준위도 30°·60°, 원점 위도 38°, 중앙 경선 126°, 동향·북향 가산값 0 을 확인했다(2026-12-05) — 해수면온도(다중위성 일평균) KO 2026-10-20·대기 온습도 연직분포 KO 2026-10-20·해양전선·선박착빙 EA 2024-04-01·에어로졸탐지 EA 2021-01-22, GK-2A AMI L1B ELA 람베르트 표본(2026-10-20)"@ko .
+
+agrid:gk-2a-fd--geos-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 전구(FD) × GK-2A AMI 정지궤도 고정 격자 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-fd ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "5500"^^xsd:positiveInteger ;
+    nmsc:gridLines "5500"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:lineScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:columnOffset "2750.5"^^xsd:decimal ;
+    nmsc:lineOffset "2750.5"^^xsd:decimal ;
+    skos:note "L1B 파일은 행 축척 계수(lfac)를 음수(−20425338.9…)로 적는다 — 행 방향 부호의 차이로 보고 처리 설정의 양수 값을 싣는다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 FD 2 km 격자 5500×5500, 축척 계수 20425338.9033393, 위치값 2750.5 를 확인했다(2026-12-05). GK-2A AMI L1B 운영 표본 파일(FD 2 km, 2026-09-26)의 전역 속성과 같다"@ko .
+
+agrid:gk-2a-fd--geos-1km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 전구(FD) × GK-2A AMI 정지궤도 고정 격자 투영 × 1 km"@ko ;
+    nmsc:gridArea area:gk-2a-fd ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "1000"^^xsd:decimal ;
+    nmsc:gridColumns "11000"^^xsd:positiveInteger ;
+    nmsc:gridLines "11000"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "40850677.8066787"^^xsd:decimal ;
+    nmsc:lineScaleFactor "40850677.8066787"^^xsd:decimal ;
+    nmsc:columnOffset "5500.5"^^xsd:decimal ;
+    nmsc:lineOffset "5500.5"^^xsd:decimal ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 FD 1 km 격자 11000×11000, 축척 계수 40850677.8066787, 위치값 5500.5 를 확인했다(2026-12-05). GK-2A AMI L1B 운영 표본 파일(FD 1 km, 2026-10-20)의 전역 속성과 같다"@ko .
+
+agrid:gk-2a-fd--geos-500m a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 전구(FD) × GK-2A AMI 정지궤도 고정 격자 투영 × 500 m"@ko ;
+    nmsc:gridArea area:gk-2a-fd ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "500"^^xsd:decimal ;
+    nmsc:gridColumns "22000"^^xsd:positiveInteger ;
+    nmsc:gridLines "22000"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "81701355.6133574"^^xsd:decimal ;
+    nmsc:lineScaleFactor "81701355.6133574"^^xsd:decimal ;
+    nmsc:columnOffset "11000.5"^^xsd:decimal ;
+    nmsc:lineOffset "11000.5"^^xsd:decimal ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 FD 0.5 km 격자 22000×22000, 축척 계수 81701355.6133574, 위치값 11000.5 를 확인했다(2026-12-05). GK-2A AMI L1B 운영 표본 파일(FD 0.5 km, 2026-09-28)의 전역 속성과 같다"@ko .
+
+agrid:gk-2a-ela--geos-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 확장 국지 영역(ELA) × GK-2A AMI 정지궤도 고정 격자 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-ela ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "1900"^^xsd:positiveInteger ;
+    nmsc:gridLines "1200"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:lineScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:columnOffset "1125.5"^^xsd:decimal ;
+    nmsc:lineOffset "2337.5"^^xsd:decimal ;
+    nmsc:windowOfGrid agrid:gk-2a-fd--geos-2km ;
+    nmsc:firstColumn "1626"^^xsd:positiveInteger ;
+    nmsc:firstLine "414"^^xsd:positiveInteger ;
+    skos:note "MAPLE 처리 설정 사본은 FD 안 시작 열을 1625 로 적었으나 크기 1900 열과 맞지 않아 1626 을 따른다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 ELA 2 km 격자 1900×1200, 위치값 1125.5·2337.5, FD 2 km 격자 안의 창(열 1626–3525, 행 414–1613)을 확인했다(2026-12-05). GK-2A AMI L1B 운영 표본 파일(ELA 2 km, 2026-10-20)의 전역 속성과 같다(위치값은 소수 여덟째 자리 아래만 다름). 운영 산출물 표본 파일(에어로졸탐지 ELA, 2026-10-20)의 투영 변수 속성 column_offset·line_offset 도 같다"@ko .
+
+agrid:gk-2a-ela--geos-1km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 확장 국지 영역(ELA) × GK-2A AMI 정지궤도 고정 격자 투영 × 1 km"@ko ;
+    nmsc:gridArea area:gk-2a-ela ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "1000"^^xsd:decimal ;
+    nmsc:gridColumns "3800"^^xsd:positiveInteger ;
+    nmsc:gridLines "2400"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "40850677.8066787"^^xsd:decimal ;
+    nmsc:lineScaleFactor "40850677.8066787"^^xsd:decimal ;
+    nmsc:columnOffset "2250.5"^^xsd:decimal ;
+    nmsc:lineOffset "4674.5"^^xsd:decimal ;
+    skos:note "FD 1 km 격자 안의 창 범위는 처리 설정에 적혀 있지 않아 싣지 않는다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 ELA 1 km 격자 3800×2400, 위치값 2250.5·4674.5 를 확인했다(2026-12-05)"@ko .
+
+agrid:gk-2a-ela--geos-500m a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 확장 국지 영역(ELA) × GK-2A AMI 정지궤도 고정 격자 투영 × 500 m"@ko ;
+    nmsc:gridArea area:gk-2a-ela ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "500"^^xsd:decimal ;
+    nmsc:gridColumns "7600"^^xsd:positiveInteger ;
+    nmsc:gridLines "4800"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "81701355.6133574"^^xsd:decimal ;
+    nmsc:lineScaleFactor "81701355.6133574"^^xsd:decimal ;
+    nmsc:columnOffset "4500.5"^^xsd:decimal ;
+    nmsc:lineOffset "9348.5"^^xsd:decimal ;
+    skos:note "FD 0.5 km 격자 안의 창 범위는 처리 설정에 적혀 있지 않아 싣지 않는다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 ELA 0.5 km 격자 7600×4800, 위치값 4500.5·9348.5 를 확인했다(2026-12-05)"@ko .
+
+agrid:gk-2a-la--geos-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 국지 영역(LA) × GK-2A AMI 정지궤도 고정 격자 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-la ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "500"^^xsd:positiveInteger ;
+    nmsc:gridLines "500"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:lineScaleFactor "20425338.9033393"^^xsd:decimal ;
+    skos:note "위치값(COFF/LOFF)은 싣지 않는다 — 처리 설정은 0 으로 두고, L1B 표본 한 장은 314.30357081·2089.57137918(반 화소 꼴이 아닌 값)이라 관측마다 위치가 바뀌는 영역으로 보이나 확인하지 못했다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "GK-2A AMI L1B 운영 표본 파일(LA 2 km, 2026-10-20)의 전역 속성에서 500×500 화소, 축척 계수 20425338.9033393 을 확인했다(2026-12-05)"@ko .
+
+agrid:gk-2a-ko--geos-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 한국 영역(KO) × GK-2A AMI 정지궤도 고정 격자 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-ko ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "900"^^xsd:positiveInteger ;
+    nmsc:gridLines "700"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:lineScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:columnOffset "500.5"^^xsd:decimal ;
+    nmsc:lineOffset "2173.5"^^xsd:decimal ;
+    nmsc:windowOfGrid agrid:gk-2a-fd--geos-2km ;
+    nmsc:firstColumn "2251"^^xsd:positiveInteger ;
+    nmsc:firstLine "578"^^xsd:positiveInteger ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 KO 를 FD 2 km 격자 안의 창(열 2251–3150, 행 578–1277, 900×700)으로, 위치값 500.5·2173.5 로 정의한 것을 확인했다(2026-12-05)"@ko .
+
+agrid:gk-2a-ea--geos-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 동아시아 영역(EA) × GK-2A AMI 정지궤도 고정 격자 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-ea ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "3200"^^xsd:positiveInteger ;
+    nmsc:gridLines "2000"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:lineScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:columnOffset "1641.5"^^xsd:decimal ;
+    nmsc:lineOffset "2446.5"^^xsd:decimal ;
+    nmsc:windowOfGrid agrid:gk-2a-fd--geos-2km ;
+    nmsc:firstColumn "1110"^^xsd:positiveInteger ;
+    nmsc:firstLine "305"^^xsd:positiveInteger ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 처리 설정 파일에서 EA 를 FD 2 km 격자 안의 창(열 1110–4309, 행 305–2304, 3200×2000)으로, 위치값 1641.5·2446.5 로 정의한 것을 확인했다(2026-12-05)"@ko .
+
+agrid:gk-2a-mp--geos-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A MAPLE 동아시아 영역(MP) × GK-2A AMI 정지궤도 고정 격자 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-mp ;
+    nmsc:gridProjection gproj:gk-2a-geos ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "3000"^^xsd:positiveInteger ;
+    nmsc:gridLines "3000"^^xsd:positiveInteger ;
+    nmsc:columnScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:lineScaleFactor "20425338.9033393"^^xsd:decimal ;
+    nmsc:columnOffset "1550.5"^^xsd:decimal ;
+    nmsc:lineOffset "2750.5"^^xsd:decimal ;
+    nmsc:windowOfGrid agrid:gk-2a-fd--geos-2km ;
+    nmsc:firstColumn "1201"^^xsd:positiveInteger ;
+    nmsc:firstLine "1"^^xsd:positiveInteger ;
+    skos:note "같은 파일의 EA2 창도 같은 범위·위치값이다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "국가기상위성센터 자료처리 코드저장소(비공개)의 MAPLE 처리 설정 파일에서 MP 를 FD 2 km 격자 안의 창(열 1201–4200, 행 1–3000, 3000×3000)으로, 위치값 1550.5·2750.5 로 정의한 것을 확인했다(2026-12-05)"@ko .
+
+agrid:gk-2a-ko--lcc-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 한국 영역(KO) × GK-2A 산출물 람베르트 정각원추 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-ko ;
+    nmsc:gridProjection gproj:gk-2a-lcc ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "900"^^xsd:positiveInteger ;
+    nmsc:gridLines "900"^^xsd:positiveInteger ;
+    nmsc:upperLeftEasting "-899000"^^xsd:decimal ;
+    nmsc:upperLeftNorthing "899000"^^xsd:decimal ;
+    skos:note "오른쪽 아래 화소 중심은 (899000, −899000) m 다 — 원점(38°N 126°E)을 가운데에 둔 격자."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "GK-2A 운영 산출물 표본 파일(해수면온도(다중위성 일평균) KO·대기 온습도 연직분포 KO, 2026-10-20)의 투영 속성에서 900×900 화소, 화소 크기 2000 m, 왼쪽 위 화소 중심 (−899000, 899000) m 를 확인했다(2026-12-05)"@ko .
+
+agrid:gk-2a-ea--lcc-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 동아시아 영역(EA) × GK-2A 산출물 람베르트 정각원추 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-ea ;
+    nmsc:gridProjection gproj:gk-2a-lcc ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "3000"^^xsd:positiveInteger ;
+    nmsc:gridLines "2600"^^xsd:positiveInteger ;
+    nmsc:upperLeftEasting "-2999000"^^xsd:decimal ;
+    nmsc:upperLeftNorthing "2599000"^^xsd:decimal ;
+    skos:note "정지궤도 EA 창(3200×2000)과 크기가 다르다 — 같은 영역 이름의 다른 격자."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "GK-2A 운영 산출물 표본 파일(해양전선·선박착빙 EA 2024-04-01, 에어로졸탐지 EA 2021-01-22)의 투영 속성에서 3000×2600 화소, 화소 크기 2000 m, 왼쪽 위 화소 중심 (−2999000, 2599000) m 를 확인했다(2026-12-05)"@ko .
+
+agrid:gk-2a-ela--lcc-2km a nmsc:AreaGrid ;
+    rdfs:label "GK-2A 확장 국지 영역(ELA) × GK-2A 산출물 람베르트 정각원추 투영 × 2 km"@ko ;
+    nmsc:gridArea area:gk-2a-ela ;
+    nmsc:gridProjection gproj:gk-2a-lcc ;
+    dcat:spatialResolutionInMeters "2000"^^xsd:decimal ;
+    nmsc:gridColumns "1950"^^xsd:positiveInteger ;
+    nmsc:gridLines "1550"^^xsd:positiveInteger ;
+    nmsc:upperLeftEasting "-2149000"^^xsd:decimal ;
+    nmsc:upperLeftNorthing "1559000"^^xsd:decimal ;
+    skos:note "정지궤도 ELA 격자(1900×1200)와 크기가 다르다. 영상 생성 도구의 지도 정의는 이 격자를 1900×1200 으로 적어 운영 파일과 다르다 — 운영 파일을 따른다."@ko ;
+    dct:source "영역 격자 모형: 어휘 관리자 결정(2026-12-05) — 투영 매개변수는 투영 노드 한 곳에 CF 1.7 부록 F 의 grid_mapping 속성 이름을 딴 속성으로 두고, 영역 × 투영 × 격자 간격을 격자 노드로 적는다. 처리 설정·운영 파일 속성으로 확인한 격자만 싣는다"@ko ;
+    dct:source "GK-2A AMI L1B 운영 표본 파일(ELA 람베르트 2 km, 2026-10-20)의 전역 속성에서 1950×1550 화소, 화소 크기 2000 m, 왼쪽 위 화소 중심 (−2149000, 1559000) m 를 확인했다(2026-12-05)"@ko .
 
 # ----------------------------------------------------------------------------
 # 13. SPDX 3.0.1 재사용 선언 (복제하지 않고 참조한다)

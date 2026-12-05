@@ -246,8 +246,8 @@
       "load": [
         "vocab/gk-vocab.ttl"
       ],
-      "description_ko": "산출물 하나의 개요를 칸 하나에 한 행씩 돌려준다: 이름·정의·폐기와 대체, 분류(물리 대상 그룹·현상·활용), 상위·하위·묶음 구성, 추정 변수, 처리 수준, 원천 탑재체, 운영 알고리즘, 생성 방법, 시간 관계, 운영 입력 산출물과 이 산출물을 입력으로 쓰는 산출물, 공간 해상도·산출 주기, 배포 방식, 처리 영역(원천 스캔 영역·영역별 격자 간격). 값이 IRI 이면 한국어·영어 라벨을 붙인다. 처리 영역 행은 node 칸에 산출물 × 처리 영역 노드가 있어 같은 노드의 행을 묶어 읽는다. 근거 문장과 출처는 describe_concept 로 본다.",
-      "description_en": "Returns an overview of one product, one row per field: names, definition, deprecation and replacement, classification (physical target group, phenomenon, application), broader, narrower and composition, estimated variables, processing level, source instrument, operational algorithm, generation method, temporal relation, operational input products and products that use this one as input, spatial resolution and production interval, dissemination methods, and processing areas (with source scan area and per-area grid spacing). IRI values carry Korean and English labels. Processing area rows have the product × processing area node in the node column, so rows sharing a node belong together. For evidence statements and sources use describe_concept.",
+      "description_ko": "산출물 하나의 개요를 칸 하나에 한 행씩 돌려준다: 이름·정의·폐기와 대체, 분류(물리 대상 그룹·현상·활용), 상위·하위·묶음 구성, 추정 변수, 처리 수준, 원천 탑재체, 운영 알고리즘, 생성 방법, 시간 관계, 운영 입력 산출물과 이 산출물을 입력으로 쓰는 산출물, 공간 해상도·산출 주기, 배포 방식, 처리 영역(원천 스캔 영역·영역별 격자 간격·영역 격자). 값이 IRI 이면 한국어·영어 라벨을 붙인다. 처리 영역 행은 node 칸에 산출물 × 처리 영역 노드가 있어 같은 노드의 행을 묶어 읽는다. 근거 문장과 출처는 describe_concept 로 본다.",
+      "description_en": "Returns an overview of one product, one row per field: names, definition, deprecation and replacement, classification (physical target group, phenomenon, application), broader, narrower and composition, estimated variables, processing level, source instrument, operational algorithm, generation method, temporal relation, operational input products and products that use this one as input, spatial resolution and production interval, dissemination methods, and processing areas (with source scan area, per-area grid spacing and area grid). IRI values carry Korean and English labels. Processing area rows have the product × processing area node in the node column, so rows sharing a node belong together. For evidence statements and sources use describe_concept.",
       "input_schema": {
         "type": "object",
         "properties": {
@@ -276,8 +276,8 @@
       "output": [
         {
           "name": "field",
-          "meaning_ko": "칸 이름: prefLabel·altLabel·definition·note·coverageNote·editorialNote·deprecated·isReplacedBy·broader·narrower·hasPart·partOf·productCategory·relatedPhenomenon·applicationArea·estimatesVariable·processingLevel·derivedFromInstrument·operationalL1BInput·producedByAlgorithm·operationalAlgorithm·generationMethod·temporalRelation·satelliteObservationBased·operationalInput·inputTo·spatialResolutionInMeters·temporalResolution·disseminatedVia·processingArea·areaSpatialResolutionInMeters",
-          "meaning_en": "field name: prefLabel, altLabel, definition, note, coverageNote, editorialNote, deprecated, isReplacedBy, broader, narrower, hasPart, partOf, productCategory, relatedPhenomenon, applicationArea, estimatesVariable, processingLevel, derivedFromInstrument, operationalL1BInput, producedByAlgorithm, operationalAlgorithm, generationMethod, temporalRelation, satelliteObservationBased, operationalInput, inputTo, spatialResolutionInMeters, temporalResolution, disseminatedVia, processingArea, areaSpatialResolutionInMeters"
+          "meaning_ko": "칸 이름: prefLabel·altLabel·definition·note·coverageNote·editorialNote·deprecated·isReplacedBy·broader·narrower·hasPart·partOf·productCategory·relatedPhenomenon·applicationArea·estimatesVariable·processingLevel·derivedFromInstrument·operationalL1BInput·producedByAlgorithm·operationalAlgorithm·generationMethod·temporalRelation·satelliteObservationBased·operationalInput·inputTo·spatialResolutionInMeters·temporalResolution·disseminatedVia·processingArea·areaSpatialResolutionInMeters·areaGrid",
+          "meaning_en": "field name: prefLabel, altLabel, definition, note, coverageNote, editorialNote, deprecated, isReplacedBy, broader, narrower, hasPart, partOf, productCategory, relatedPhenomenon, applicationArea, estimatesVariable, processingLevel, derivedFromInstrument, operationalL1BInput, producedByAlgorithm, operationalAlgorithm, generationMethod, temporalRelation, satelliteObservationBased, operationalInput, inputTo, spatialResolutionInMeters, temporalResolution, disseminatedVia, processingArea, areaSpatialResolutionInMeters, areaGrid"
         },
         {
           "name": "value",
@@ -301,13 +301,13 @@
         },
         {
           "name": "node",
-          "meaning_ko": "processingArea·areaSpatialResolutionInMeters 행의 산출물 × 처리 영역 노드 IRI(그 밖에는 빈칸)",
-          "meaning_en": "IRI of the product × processing area node for processingArea and areaSpatialResolutionInMeters rows (blank otherwise)"
+          "meaning_ko": "processingArea·areaSpatialResolutionInMeters·areaGrid 행의 산출물 × 처리 영역 노드 IRI(그 밖에는 빈칸)",
+          "meaning_en": "IRI of the product × processing area node for processingArea, areaSpatialResolutionInMeters and areaGrid rows (blank otherwise)"
         },
         {
           "name": "qualifier",
-          "meaning_ko": "셋째 축: processingArea 는 원천 스캔 영역(확인한 것만), areaSpatialResolutionInMeters 는 그 간격의 처리 영역(그 밖에는 빈칸)",
-          "meaning_en": "third axis: the source scan area for processingArea (only where verified), the processing area of the spacing for areaSpatialResolutionInMeters (blank otherwise)"
+          "meaning_ko": "셋째 축: processingArea 는 원천 스캔 영역(확인한 것만), areaSpatialResolutionInMeters 는 그 간격의 처리 영역, areaGrid 는 그 격자의 처리 영역(그 밖에는 빈칸)",
+          "meaning_en": "third axis: the source scan area for processingArea (only where verified), the processing area of the spacing for areaSpatialResolutionInMeters, the processing area of the grid for areaGrid (blank otherwise)"
         },
         {
           "name": "qualifierLabelKo",

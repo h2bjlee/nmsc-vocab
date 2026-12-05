@@ -45,6 +45,11 @@ WHERE {
           dcat:spatialResolutionInMeters ?value ;
           nmsc:processingArea ?qualifier0 .
     BIND ("areaSpatialResolutionInMeters" AS ?field)
+  } UNION {
+    ?node nmsc:coverageProduct ?product ;
+          nmsc:coverageGrid ?value ;
+          nmsc:processingArea ?qualifier0 .
+    BIND ("areaGrid" AS ?field)
   }
   BIND (LANG(?value) AS ?lang)
   # 셋째 축이 없는 행: 표지 IRI 로 묶어 두고 끝에서 비운다(묶이지 않은 변수로 라벨을 찾으면 모든 라벨이 걸린다)

@@ -472,6 +472,9 @@ nmsc:ProductCoverageShape a sh:NodeShape ;
         sh:path <http://www.w3.org/ns/dcat#spatialResolutionInMeters> ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
         sh:message "산출물 처리 영역 노드의 격자 간격은 최대 하나(xsd:decimal, 미터)" ] ;
     sh:property [
+        sh:path nmsc:coverageGrid ; sh:maxCount 1 ; sh:class nmsc:AreaGrid ;
+        sh:message "산출물 처리 영역 노드의 영역 격자는 최대 하나이고 영역 격자(nmsc:AreaGrid) 노드여야 한다" ] ;
+    sh:property [
         sh:path <http://www.w3.org/ns/dcat#temporalResolution> ; sh:maxCount 0 ;
         sh:message "산출물 처리 영역 노드에는 산출 주기를 두지 않는다 — 영역별 격자 간격만" ] ;
     sh:property [
@@ -533,6 +536,49 @@ nmsc:TimelineSceneShape a sh:NodeShape ;
     sh:property [
         sh:path dct:source ; sh:minCount 1 ;
         sh:message "관측 계획 장면 노드에는 출처(dct:source)가 있어야 한다" ] .
+
+nmsc:GridProjectionShape a sh:NodeShape ;
+    sh:targetClass nmsc:GridProjection ;
+    sh:property [
+        sh:path rdfs:label ; sh:minCount 1 ;
+        sh:message "격자 투영에는 사람이 읽을 라벨이 필요하다" ] ;
+    sh:property [
+        sh:path nmsc:gridMappingName ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "geostationary" "lambert_conformal_conic" ) ;
+        sh:message "격자 투영에는 확인한 CF grid_mapping_name 값(geostationary·lambert_conformal_conic) 하나가 있다" ] ;
+    sh:property [
+        sh:path nmsc:standardParallel ; sh:maxCount 2 ; sh:datatype xsd:decimal ;
+        sh:message "표준위도는 최대 둘(xsd:decimal)" ] ;
+    sh:property [
+        sh:path dct:source ; sh:minCount 1 ;
+        sh:message "격자 투영에는 출처(dct:source)가 있어야 한다" ] .
+
+nmsc:AreaGridShape a sh:NodeShape ;
+    sh:targetClass nmsc:AreaGrid ;
+    sh:property [
+        sh:path rdfs:label ; sh:minCount 1 ;
+        sh:message "영역 격자 노드에는 사람이 읽을 라벨이 필요하다" ] ;
+    sh:property [
+        sh:path nmsc:gridArea ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/area> ] ] ;
+        sh:message "영역 격자 노드는 영역(scheme/area) 개념 정확히 하나를 가리킨다" ] ;
+    sh:property [
+        sh:path nmsc:gridProjection ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nmsc:GridProjection ;
+        sh:message "영역 격자 노드는 격자 투영(nmsc:GridProjection) 정확히 하나를 가리킨다" ] ;
+    sh:property [
+        sh:path <http://www.w3.org/ns/dcat#spatialResolutionInMeters> ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+        sh:message "영역 격자 노드에는 공칭 격자 간격(m, xsd:decimal) 하나가 있다" ] ;
+    sh:property [
+        sh:path nmsc:gridColumns ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ;
+        sh:message "영역 격자 노드에는 열 수(양의 정수) 하나가 있다" ] ;
+    sh:property [
+        sh:path nmsc:gridLines ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ;
+        sh:message "영역 격자 노드에는 행 수(양의 정수) 하나가 있다" ] ;
+    sh:property [
+        sh:path nmsc:windowOfGrid ; sh:maxCount 1 ; sh:class nmsc:AreaGrid ;
+        sh:message "창의 바탕 격자는 영역 격자 노드 최대 하나" ] ;
+    sh:property [
+        sh:path dct:source ; sh:minCount 1 ;
+        sh:message "영역 격자 노드에는 출처(dct:source)가 있어야 한다" ] .
 
 nmsc:DefinedWithinAreaShape a sh:NodeShape ;
     sh:targetSubjectsOf nmsc:definedWithinArea ;
@@ -952,15 +998,16 @@ nmsc:CimDedicatedShape a sh:NodeShape ;
 # ============================================================================
 # 산출물 공간 해상도·산출 주기
 #   DCAT 3 의 dcat:spatialResolutionInMeters(치역 xsd:decimal)·dcat:temporalResolution(치역 xsd:duration) — 둘 다 rdfs:domain 없음(원문).
-#   여기서는 주어(산출물 개념 — 또는 영역별 격자 간격을 둔 산출물 처리 영역 노드)·값 꼴·개수만 본다. 이름의 숫자('(2분 간격)' 등)와의 대조는 어휘 생성 단계의 검증기가 한다.
+#   여기서는 주어(산출물 개념 — 또는 영역별 격자 간격을 둔 산출물 처리 영역 노드, 공칭 격자 간격을 둔 영역 격자 노드)·값 꼴·개수만 본다. 이름의 숫자('(2분 간격)' 등)와의 대조는 어휘 생성 단계의 검증기가 한다.
 #   전체 IRI 로 적는다 — 이 파일 머리의 접두사 선언을 건드리지 않아 다른 절과 합치기 쉽다.
 # ============================================================================
 nmsc:ProductResolutionShape a sh:NodeShape ;
     sh:targetSubjectsOf <http://www.w3.org/ns/dcat#spatialResolutionInMeters> , <http://www.w3.org/ns/dcat#temporalResolution> ;
     sh:or (
         [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/nmsc/scheme/product> ]
-        [ sh:class nmsc:ProductCoverage ] ) ;
-    sh:message "dcat:spatialResolutionInMeters·dcat:temporalResolution 은 산출물(scheme/product) 개념과 산출물 처리 영역 노드(nmsc:ProductCoverage — 영역별 격자 간격만)에만 쓴다" ;
+        [ sh:class nmsc:ProductCoverage ]
+        [ sh:class nmsc:AreaGrid ] ) ;
+    sh:message "dcat:spatialResolutionInMeters·dcat:temporalResolution 은 산출물(scheme/product) 개념, 산출물 처리 영역 노드(nmsc:ProductCoverage — 영역별 격자 간격만), 영역 격자 노드(nmsc:AreaGrid — 공칭 격자 간격만)에만 쓴다" ;
     sh:property [
         sh:path <http://www.w3.org/ns/dcat#spatialResolutionInMeters> ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
         sh:minExclusive 0 ;
