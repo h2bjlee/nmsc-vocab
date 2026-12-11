@@ -75,7 +75,7 @@
 @prefix ssn:   <http://www.w3.org/ns/ssn/> .
 
 # ============================================================================
-# GK series controlled vocabulary (SKOS/OWL) — 0.33.0
+# GK series controlled vocabulary (SKOS/OWL) — 0.34.1
 # 국가기상위성센터(NMSC) 1단계 산출물
 #
 # 출처: WMO OSCAR/Space REST API v1 및 NASA GCMD KMS 2026-11-10 수집,
@@ -93,9 +93,9 @@
     dct:license <https://www.kogl.or.kr/info/licenseType1.do> ;
     dct:rights "공공누리 제1유형(출처표시). 출처: 국가기상위성센터(NMSC) 위성 어휘"@ko ;
     dct:source <https://space.oscar.wmo.int/> , <https://cmr.earthdata.nasa.gov/kms/> , <http://qudt.org/> ;
-    owl:versionIRI <https://w3id.org/nmsc/0.33.0/> ;
-    owl:priorVersion <https://w3id.org/nmsc/0.32.0/> ;
-    owl:versionInfo "0.33.0" ;
+    owl:versionIRI <https://w3id.org/nmsc/0.34.1/> ;
+    owl:priorVersion <https://w3id.org/nmsc/0.34.0/> ;
+    owl:versionInfo "0.34.1" ;
     rdfs:comment "위성과 탑재체의 탑재 관계는 SKOS의 범위가 아니다. nmsc:carries/nmsc:carriedBy는 nmsc:Deployment에서 도출한 단축 경로이며, 3단계에서 sosa:hosts/sosa:isHostedBy로 대체한다."@ko , "The carrying relation between satellites and payloads is outside the scope of SKOS. nmsc:carries/nmsc:carriedBy are shortcuts derived from nmsc:Deployment, to be replaced by sosa:hosts/sosa:isHostedBy in stage 3."@en .
 
 # ----------------------------------------------------------------------------

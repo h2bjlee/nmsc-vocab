@@ -65,12 +65,12 @@
    ],
    "owl:versionInfo": [
     {
-     "@value": "1.1.0+2026-11-17"
+     "@value": "1.2.0"
     }
    ],
    "dct:modified": [
     {
-     "@value": "2026-11-17",
+     "@value": "2026-12-11",
      "@type": "xsd:date"
     }
    ],
@@ -6334,13 +6334,13 @@
      "@value": "JCOMM"
     },
     {
-     "@value": "해양학및해양기상합동기술위원회",
+     "@value": "해양학 및 해양기상 WMO/IOC 합동위원회",
      "@language": "ko"
     }
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "해양 관측과 해양기상 서비스를 조정하는 WMO·IOC 공동 기술위원회 (소속: WMO/IOC)",
+     "@value": "해양 관측과 해양기상 서비스를 조정하던 WMO·IOC 공동 기술위원회(옛 해양기상위원회 CMM). 2019년 제18차 세계기상총회(Cg-18) 결의 7로 해산이 결정되었고, 결의 9에 따라 관측·현업 해양예보 기능은 GOOS 로, 자료관리 기능은 INFCOM 으로, 서비스 기능은 SERCOM 으로 옮기고 조정 기구로 Joint WMO-IOC Collaborative Board 를 두었다. (소속: WMO/IOC)",
      "@language": "ko"
     }
    ],

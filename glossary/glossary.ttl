@@ -12,19 +12,19 @@
 
 # ============================================================================
 # 국가기상위성센터 기상위성 용어집 (초안) — 용어집 항목 nmsc:GlossaryEntry (공식)
-# 생성물 (NMSC 위성 어휘 0.33.0, 용어집 판 1.1.0+2026-11-17). 손으로 고치지 말 것.
-# 공개 — 공식(official) 뜻만. 발행 국가기상위성센터(agcy:nmsc), 용어집 판 1.1.0+2026-11-17(1.1.0판(별칭 2026.1) 이후 변경 반영 — NMSC 위성 어휘 판과 따로). 항목의 원본 행 출처(dct:source 의 "NMSC 약어 용어표 d1.2 (2019-05-01)")는 NMSC 내부 자료(비공개)다. 출처 기록으로 남길 뿐 그 자료를 함께 배포하지 않는다.
+# 생성물 (NMSC 위성 어휘 0.34.1, 용어집 판 1.2.0). 손으로 고치지 말 것.
+# 공개 — 공식(official) 뜻만. 발행 국가기상위성센터(agcy:nmsc), 용어집 판 1.2.0(1.2.0판(별칭 2026.2) 그대로 — NMSC 위성 어휘 판과 따로). 항목의 원본 행 출처(dct:source 의 "NMSC 약어 용어표 d1.2 (2019-05-01)")는 NMSC 내부 자료(비공개)다. 출처 기록으로 남길 뿐 그 자료를 함께 배포하지 않는다.
 # 외부 권위 + 해석되는 외부 IRI 없음(anchor=mint)인 뜻의 정의 기록. 번호는 발급 대장을 따른다. 항목 641개.
 #
 # ----------------------------------------------------------------------------
 # NMSC Meteorological Satellite Glossary (draft) - glossary entries nmsc:GlossaryEntry (official)
 # Public: official senses only. Published by the National Meteorological Satellite Center (NMSC, agcy:nmsc);
-#   glossary edition 1.1.0+2026-11-17 (edition 1.1.0 (alias 2026.1) plus later changes; separate from the NMSC satellite vocabulary version).
+#   glossary edition 1.2.0 (edition 1.2.0 (alias 2026.2) as fixed; separate from the NMSC satellite vocabulary version).
 #   Draft, not yet approved by the agency.
 # The source rows cited in dct:source ("NMSC 약어 용어표 d1.2 (2019-05-01)") are NMSC internal material (not public); they are recorded for provenance only and are not distributed.
 # Definition records for senses defined by an external authority that has no resolvable external IRI (anchor=mint).
 # Numbers are issued from the register and never reused. 641 entries.
-# Generated (NMSC satellite vocabulary 0.33.0, glossary edition 1.1.0+2026-11-17). Do not edit by hand.
+# Generated (NMSC satellite vocabulary 0.34.1, glossary edition 1.2.0). Do not edit by hand.
 # ============================================================================
 
 <https://w3id.org/nmsc/glossary> a dcat:Dataset ;
@@ -36,8 +36,8 @@
     dct:license <https://www.kogl.or.kr/info/licenseType1.do> ;
     dct:rights "공공누리 제1유형(출처표시). 출처: 국가기상위성센터(NMSC) 위성 어휘"@ko ;
     dct:source "NMSC 약어 용어표 d1.2 (2019-05-01)"@ko ;
-    owl:versionInfo "1.1.0+2026-11-17" ;
-    dct:modified "2026-11-17"^^xsd:date ;
+    owl:versionInfo "1.2.0" ;
+    dct:modified "2026-12-11"^^xsd:date ;
     rdfs:comment "이 파일은 외부 자원을 정의하지 않는다. 정본은 주어 IRI 의 원본(NMSC 위성 어휘 개념 또는 외부 레지스트리)이며, 여기 있는 것은 국가기상위성센터가 그 대상을 부르는 이름과 사용 맥락(nmsc:nmscLabel·nmsc:nmscNote)뿐이다."@ko .
 
 gl:g0019 a nmsc:GlossaryEntry ;
@@ -113,22 +113,28 @@ gl:g0025 a nmsc:GlossaryEntry ;
 gl:g0026 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
     nmsc:abbreviation "CAeM" ;
-    skos:prefLabel "Commission for Aeronautical Meteorology WMO"@en ;
+    skos:prefLabel "Commission for Aeronautical Meteorology"@en ;
     skos:prefLabel "항공기상위원회"@ko ;
-    nmsc:nmscNote "항공기상 분야를 담당하는 WMO 기술위원회"@ko ;
+    nmsc:nmscNote "항공기상 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다."@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 136 — 뜻 CAeM"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 136 — 뜻 CAeM"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 영문 풀이 끝의 상위 기구명 WMO 를 뺌(\u0022Commission for Aeronautical Meteorology WMO\u0022 → \u0022Commission for Aeronautical Meteorology\u0022) — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)"@ko ;
+    skos:changeNote "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0027 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
     nmsc:abbreviation "CAgM" ;
-    skos:prefLabel "Commission for Agricultural Meteorology WMO"@en ;
+    skos:prefLabel "Commission for Agricultural Meteorology"@en ;
     skos:prefLabel "농업기상위원회"@ko ;
-    nmsc:nmscNote "농업기상 분야를 담당하는 WMO 기술위원회"@ko ;
+    nmsc:nmscNote "농업기상 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다."@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 138 — 뜻 CAgM"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 138 — 뜻 CAgM"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 영문 풀이 끝의 상위 기구명 WMO 를 뺌(\u0022Commission for Agricultural Meteorology WMO\u0022 → \u0022Commission for Agricultural Meteorology\u0022) — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)"@ko ;
+    skos:changeNote "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0028 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
@@ -142,42 +148,53 @@ gl:g0028 a nmsc:GlossaryEntry ;
 gl:g0029 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
     nmsc:abbreviation "CAS" ;
-    skos:prefLabel "Commission for Atmospheric Sciences WMO"@en ;
+    skos:prefLabel "Commission for Atmospheric Sciences"@en ;
     skos:prefLabel "대기과학위원회"@ko ;
-    nmsc:nmscNote "대기과학 연구와 대기환경 분야를 담당하는 WMO 기술위원회"@ko ;
+    nmsc:nmscNote "대기과학 연구와 대기환경 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다. 같은 총회 결의 8로 Research Board 가 설립되었고, 전환기 부의장은 CAS 의장 또는 운영그룹 위원이 맡도록 했다."@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 147 — 뜻 CAS"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 147 — 뜻 CAS"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 영문 풀이 끝의 상위 기구명 WMO 를 뺌(\u0022Commission for Atmospheric Sciences WMO\u0022 → \u0022Commission for Atmospheric Sciences\u0022) — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)"@ko ;
+    skos:changeNote "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — Research Board(결의 8) — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0030 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
     nmsc:abbreviation "CBS" ;
-    skos:prefLabel "Commission for Basic Systems WMO"@en ;
+    skos:prefLabel "Commission for Basic Systems"@en ;
     skos:prefLabel "기본체계위원회"@ko ;
-    nmsc:nmscNote "관측·통신·자료처리 등 기본체계를 담당하는 WMO 기술위원회"@ko ;
+    nmsc:nmscNote "관측·통신·자료처리 등 기본체계를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다."@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 149 — 뜻 CBS"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 149 — 뜻 CBS"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 영문 풀이 끝의 상위 기구명 WMO 를 뺌(\u0022Commission for Basic Systems WMO\u0022 → \u0022Commission for Basic Systems\u0022) — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)"@ko ;
+    skos:changeNote "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0031 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
     nmsc:abbreviation "CCl" ;
     skos:prefLabel "Commission for Climatology"@en ;
-    skos:prefLabel "WMO 기후위원회"@ko ;
-    nmsc:nmscNote "기후 분야를 담당하는 WMO 기술위원회"@ko ;
+    skos:prefLabel "기후위원회"@ko ;
+    nmsc:nmscNote "기후 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다."@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 153 — 뜻 CCl"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 153 — 뜻 CCl"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 한글명 앞의 상위 기구명 WMO 를 뺌(\u0022WMO 기후위원회\u0022 → \u0022기후위원회\u0022) — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)"@ko ;
+    skos:changeNote "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0032 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
     nmsc:abbreviation "Cg" ;
-    skos:prefLabel "WMO Congress"@en ;
+    skos:prefLabel "World Meteorological Congress"@en ;
     skos:prefLabel "WMO 총회"@ko ;
     nmsc:nmscNote "WMO의 최고 의결기구인 회원국 총회"@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 181 — 뜻 Cg"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 181 — 뜻 Cg"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 영문 풀이 WMO Congress → World Meteorological Congress(WMO 정식 이름) — 사유: 원문 정식 이름 우선 — 공동 기구·기구 이름이 정식 명칭 안에 있으면 그대로 둔다. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0033 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
@@ -193,21 +210,27 @@ gl:g0034 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
     nmsc:abbreviation "CHy" ;
     skos:prefLabel "Commission for Hydrology"@en ;
-    skos:prefLabel "WMO 수문위원회"@ko ;
-    nmsc:nmscNote "수문 분야를 담당하는 WMO 기술위원회 (소속: WMO)"@ko ;
+    skos:prefLabel "수문위원회"@ko ;
+    nmsc:nmscNote "수문 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다. 수문 분야에는 같은 총회 결의 24로 Hydrological Assembly(총회 상설 위원회)와 Hydrological Coordination Panel 을 두었다. (소속: WMO)"@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 188 — 뜻 CHy"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 188 — 뜻 CHy"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 한글명 앞의 상위 기구명 WMO 를 뺌(\u0022WMO 수문위원회\u0022 → \u0022수문위원회\u0022) — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)"@ko ;
+    skos:changeNote "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — Hydrological Assembly·Hydrological Coordination Panel(결의 24) — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0035 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
     nmsc:abbreviation "CIMO" ;
     skos:prefLabel "Commission for Instruments and Methods of Observation"@en ;
-    skos:prefLabel "WMO 기상측기및관측법위원회"@ko ;
-    nmsc:nmscNote "기상측기와 관측방법을 담당하는 WMO 기술위원회"@ko ;
+    skos:prefLabel "기상측기및관측법위원회"@ko ;
+    nmsc:nmscNote "기상측기와 관측방법을 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다."@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 200 — 뜻 CIMO"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 200 — 뜻 CIMO"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 한글명 앞의 상위 기구명 WMO 를 뺌(\u0022WMO 기상측기및관측법위원회\u0022 → \u0022기상측기및관측법위원회\u0022) — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)"@ko ;
+    skos:changeNote "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0036 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;
@@ -234,10 +257,12 @@ gl:g0038 a nmsc:GlossaryEntry ;
     nmsc:abbreviation "CMM" ;
     skos:prefLabel "Commission for Marine Meteorology"@en ;
     skos:prefLabel "해양기상위원회"@ko ;
-    nmsc:nmscNote "해양기상 분야를 담당하는 WMO 기술위원회 (소속: WMO)"@ko ;
+    nmsc:nmscNote "해양기상 분야를 담당하던 WMO 기술위원회. 제13차 세계기상총회(Cg-XIII) 결의 14로 WMO·IOC 합동 기술위원회(JCOMM)가 되었다. (소속: WMO)"@ko ;
     nmsc:glossaryAuthority gauth:external ;
     nmsc:glossaryStatus gstat:official ;
-    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 225 — 뜻 CMM"@ko .
+    dct:source "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 225 — 뜻 CMM"@ko ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    skos:changeNote "2026-12-09 수정(update): 설명에 JCOMM 으로 바뀐 사실(Cg-XIII 결의 14)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)"@ko .
 
 gl:g0039 a nmsc:GlossaryEntry ;
     dct:isPartOf <https://w3id.org/nmsc/glossary> ;

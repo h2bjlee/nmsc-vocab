@@ -1,0 +1,69 @@
+# 도구 product_profile — 산출물 하나의 이름·정의·분류·변수·처리 수준·탑재체·알고리즘·입력·해상도·주기·배포·처리 영역을 칸 하나에 한 행으로 돌려준다.
+# 매개변수: 처음 나오는 VALUES 줄(?product 필수 IRI) — 지금 값은 예시다. 도구는 tools.json 의 values_template 으로 이 줄을 바꿔 쓴다.
+# 적재: vocab/gk-vocab.ttl
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX nmsc: <https://w3id.org/nmsc/>
+
+SELECT ?field ?value ?lang ?valueLabelKo ?valueLabelEn ?node ?qualifier ?qualifierLabelKo ?qualifierLabelEn
+WHERE {
+  VALUES ?product { <https://w3id.org/nmsc/product/sst> }
+  {
+    VALUES (?p ?field) {
+      (skos:prefLabel "prefLabel") (skos:altLabel "altLabel") (skos:definition "definition") (skos:note "note")
+      (nmsc:coverageNote "coverageNote") (skos:editorialNote "editorialNote")
+      (owl:deprecated "deprecated") (dct:isReplacedBy "isReplacedBy") (skos:broader "broader") (dct:hasPart "hasPart")
+      (nmsc:productCategory "productCategory") (nmsc:relatedPhenomenon "relatedPhenomenon") (nmsc:applicationArea "applicationArea")
+      (nmsc:estimatesVariable "estimatesVariable") (nmsc:processingLevel "processingLevel")
+      (nmsc:derivedFromInstrument "derivedFromInstrument") (nmsc:operationalL1BInput "operationalL1BInput")
+      (nmsc:producedByAlgorithm "producedByAlgorithm") (nmsc:operationalAlgorithm "operationalAlgorithm")
+      (nmsc:generationMethod "generationMethod") (nmsc:temporalRelation "temporalRelation")
+      (nmsc:satelliteObservationBased "satelliteObservationBased") (nmsc:operationalInput "operationalInput")
+      (dcat:spatialResolutionInMeters "spatialResolutionInMeters") (dcat:temporalResolution "temporalResolution")
+      (nmsc:disseminatedVia "disseminatedVia")
+    }
+    ?product ?p ?value .
+  } UNION {
+    ?value skos:broader ?product .
+    BIND ("narrower" AS ?field)
+  } UNION {
+    ?value dct:hasPart ?product .
+    BIND ("partOf" AS ?field)
+  } UNION {
+    ?value nmsc:operationalInput ?product .
+    BIND ("inputTo" AS ?field)
+  } UNION {
+    ?node nmsc:coverageProduct ?product ;
+          nmsc:processingArea ?value .
+    OPTIONAL { ?node nmsc:sourceScanArea ?qualifier0 }
+    BIND ("processingArea" AS ?field)
+  } UNION {
+    ?node nmsc:coverageProduct ?product ;
+          dcat:spatialResolutionInMeters ?value ;
+          nmsc:processingArea ?qualifier0 .
+    BIND ("areaSpatialResolutionInMeters" AS ?field)
+  } UNION {
+    ?node nmsc:coverageProduct ?product ;
+          nmsc:coverageGrid ?value ;
+          nmsc:processingArea ?qualifier0 .
+    BIND ("areaGrid" AS ?field)
+  }
+  BIND (LANG(?value) AS ?lang)
+  # 셋째 축이 없는 행: 표지 IRI 로 묶어 두고 끝에서 비운다(묶이지 않은 변수로 라벨을 찾으면 모든 라벨이 걸린다)
+  BIND (COALESCE(?qualifier0, <urn:x-nmsc:none>) AS ?q)
+  OPTIONAL { ?value skos:prefLabel ?vpk . FILTER (LANG(?vpk) = "ko") }
+  OPTIONAL { ?value skos:prefLabel ?vpe . FILTER (LANG(?vpe) = "en") }
+  OPTIONAL { ?value rdfs:label ?vrk . FILTER (LANG(?vrk) = "ko") }
+  OPTIONAL { ?value rdfs:label ?vre . FILTER (LANG(?vre) = "en") }
+  OPTIONAL { ?q skos:prefLabel ?qpk . FILTER (LANG(?qpk) = "ko") }
+  OPTIONAL { ?q skos:prefLabel ?qpe . FILTER (LANG(?qpe) = "en") }
+  BIND (COALESCE(?vpk, ?vrk) AS ?valueLabelKo)
+  BIND (COALESCE(?vpe, ?vre) AS ?valueLabelEn)
+  BIND (IF(?q = <urn:x-nmsc:none>, ?unbound, ?q) AS ?qualifier)
+  BIND (?qpk AS ?qualifierLabelKo)
+  BIND (?qpe AS ?qualifierLabelEn)
+}
+ORDER BY ?field ?lang STR(?value) COALESCE(STR(?qualifier), "")

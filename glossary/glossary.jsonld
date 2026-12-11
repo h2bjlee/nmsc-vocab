@@ -62,12 +62,12 @@
    ],
    "owl:versionInfo": [
     {
-     "@value": "1.1.0+2026-11-17"
+     "@value": "1.2.0"
     }
    ],
    "dct:modified": [
     {
-     "@value": "2026-11-17",
+     "@value": "2026-12-11",
      "@type": "xsd:date"
     }
    ],
@@ -430,7 +430,7 @@
    ],
    "skos:prefLabel": [
     {
-     "@value": "Commission for Aeronautical Meteorology WMO",
+     "@value": "Commission for Aeronautical Meteorology",
      "@language": "en"
     },
     {
@@ -440,7 +440,7 @@
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "항공기상 분야를 담당하는 WMO 기술위원회",
+     "@value": "항공기상 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다.",
      "@language": "ko"
     }
    ],
@@ -457,6 +457,22 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 136 — 뜻 CAeM",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 영문 풀이 끝의 상위 기구명 WMO 를 뺌(\"Commission for Aeronautical Meteorology WMO\" → \"Commission for Aeronautical Meteorology\") — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)",
+     "@language": "ko"
+    },
+    {
+     "@value": "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]
@@ -478,7 +494,7 @@
    ],
    "skos:prefLabel": [
     {
-     "@value": "Commission for Agricultural Meteorology WMO",
+     "@value": "Commission for Agricultural Meteorology",
      "@language": "en"
     },
     {
@@ -488,7 +504,7 @@
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "농업기상 분야를 담당하는 WMO 기술위원회",
+     "@value": "농업기상 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다.",
      "@language": "ko"
     }
    ],
@@ -505,6 +521,22 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 138 — 뜻 CAgM",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 영문 풀이 끝의 상위 기구명 WMO 를 뺌(\"Commission for Agricultural Meteorology WMO\" → \"Commission for Agricultural Meteorology\") — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)",
+     "@language": "ko"
+    },
+    {
+     "@value": "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]
@@ -570,7 +602,7 @@
    ],
    "skos:prefLabel": [
     {
-     "@value": "Commission for Atmospheric Sciences WMO",
+     "@value": "Commission for Atmospheric Sciences",
      "@language": "en"
     },
     {
@@ -580,7 +612,7 @@
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "대기과학 연구와 대기환경 분야를 담당하는 WMO 기술위원회",
+     "@value": "대기과학 연구와 대기환경 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다. 같은 총회 결의 8로 Research Board 가 설립되었고, 전환기 부의장은 CAS 의장 또는 운영그룹 위원이 맡도록 했다.",
      "@language": "ko"
     }
    ],
@@ -597,6 +629,22 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 147 — 뜻 CAS",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 영문 풀이 끝의 상위 기구명 WMO 를 뺌(\"Commission for Atmospheric Sciences WMO\" → \"Commission for Atmospheric Sciences\") — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)",
+     "@language": "ko"
+    },
+    {
+     "@value": "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — Research Board(결의 8) — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]
@@ -618,7 +666,7 @@
    ],
    "skos:prefLabel": [
     {
-     "@value": "Commission for Basic Systems WMO",
+     "@value": "Commission for Basic Systems",
      "@language": "en"
     },
     {
@@ -628,7 +676,7 @@
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "관측·통신·자료처리 등 기본체계를 담당하는 WMO 기술위원회",
+     "@value": "관측·통신·자료처리 등 기본체계를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다.",
      "@language": "ko"
     }
    ],
@@ -645,6 +693,22 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 149 — 뜻 CBS",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 영문 풀이 끝의 상위 기구명 WMO 를 뺌(\"Commission for Basic Systems WMO\" → \"Commission for Basic Systems\") — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)",
+     "@language": "ko"
+    },
+    {
+     "@value": "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]
@@ -670,13 +734,13 @@
      "@language": "en"
     },
     {
-     "@value": "WMO 기후위원회",
+     "@value": "기후위원회",
      "@language": "ko"
     }
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "기후 분야를 담당하는 WMO 기술위원회",
+     "@value": "기후 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다.",
      "@language": "ko"
     }
    ],
@@ -693,6 +757,22 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 153 — 뜻 CCl",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 한글명 앞의 상위 기구명 WMO 를 뺌(\"WMO 기후위원회\" → \"기후위원회\") — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)",
+     "@language": "ko"
+    },
+    {
+     "@value": "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]
@@ -714,7 +794,7 @@
    ],
    "skos:prefLabel": [
     {
-     "@value": "WMO Congress",
+     "@value": "World Meteorological Congress",
      "@language": "en"
     },
     {
@@ -741,6 +821,18 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 181 — 뜻 Cg",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 영문 풀이 WMO Congress → World Meteorological Congress(WMO 정식 이름) — 사유: 원문 정식 이름 우선 — 공동 기구·기구 이름이 정식 명칭 안에 있으면 그대로 둔다. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]
@@ -814,13 +906,13 @@
      "@language": "en"
     },
     {
-     "@value": "WMO 수문위원회",
+     "@value": "수문위원회",
      "@language": "ko"
     }
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "수문 분야를 담당하는 WMO 기술위원회 (소속: WMO)",
+     "@value": "수문 분야를 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다. 수문 분야에는 같은 총회 결의 24로 Hydrological Assembly(총회 상설 위원회)와 Hydrological Coordination Panel 을 두었다. (소속: WMO)",
      "@language": "ko"
     }
    ],
@@ -837,6 +929,22 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 188 — 뜻 CHy",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 한글명 앞의 상위 기구명 WMO 를 뺌(\"WMO 수문위원회\" → \"수문위원회\") — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)",
+     "@language": "ko"
+    },
+    {
+     "@value": "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — Hydrological Assembly·Hydrological Coordination Panel(결의 24) — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]
@@ -862,13 +970,13 @@
      "@language": "en"
     },
     {
-     "@value": "WMO 기상측기및관측법위원회",
+     "@value": "기상측기및관측법위원회",
      "@language": "ko"
     }
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "기상측기와 관측방법을 담당하는 WMO 기술위원회",
+     "@value": "기상측기와 관측방법을 담당하던 WMO 기술위원회. 2019년 제18차 세계기상총회(Cg-18) 결의 7에서 새 기술위원회 INFCOM·SERCOM 으로의 전환을 마치면 해산하기로 결정되었고(전환 시한 2020년 4월), 규범 기능은 새 구조로 옮기도록 했다.",
      "@language": "ko"
     }
    ],
@@ -885,6 +993,22 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 200 — 뜻 CIMO",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 한글명 앞의 상위 기구명 WMO 를 뺌(\"WMO 기상측기및관측법위원회\" → \"기상측기및관측법위원회\") — 사유: WMO 기술위원회 이름 표기 일관성 — 상위 기구는 설명에 둔다. 근거: 어휘 관리자 결정(2026-12-09)",
+     "@language": "ko"
+    },
+    {
+     "@value": "2026-12-09 수정(update): 설명에 2019년 해산 결정(Cg-18 결의 7, 전환 시한 2020년 4월)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]
@@ -1012,7 +1136,7 @@
    ],
    "nmsc:nmscNote": [
     {
-     "@value": "해양기상 분야를 담당하는 WMO 기술위원회 (소속: WMO)",
+     "@value": "해양기상 분야를 담당하던 WMO 기술위원회. 제13차 세계기상총회(Cg-XIII) 결의 14로 WMO·IOC 합동 기술위원회(JCOMM)가 되었다. (소속: WMO)",
      "@language": "ko"
     }
    ],
@@ -1029,6 +1153,18 @@
    "dct:source": [
     {
      "@value": "NMSC 약어 용어표 d1.2 (2019-05-01) 원본 행 225 — 뜻 CMM",
+     "@language": "ko"
+    }
+   ],
+   "dct:modified": [
+    {
+     "@value": "2026-12-09",
+     "@type": "xsd:date"
+    }
+   ],
+   "skos:changeNote": [
+    {
+     "@value": "2026-12-09 수정(update): 설명에 JCOMM 으로 바뀐 사실(Cg-XIII 결의 14)을 더함 — 사유: WMO 기구 개편(2019, Cg-18)을 원본(WMO-No. 1236 결의 7·8·9·24)으로 확인해 설명에 반영. 근거: 어휘 관리자 결정(2026-12-09)",
      "@language": "ko"
     }
    ]

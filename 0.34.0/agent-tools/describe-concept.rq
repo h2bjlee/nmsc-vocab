@@ -1,0 +1,31 @@
+# 도구 describe_concept — 개념(또는 클래스·속성·관계 노드) 하나의 뜻·위치·외부 대응·출처·폐기와 대체를 칸 하나에 한 행으로 돌려준다.
+# 매개변수: 처음 나오는 VALUES 줄(?concept 필수 IRI) — 지금 값은 예시다. 도구는 tools.json 의 values_template 으로 이 줄을 바꿔 쓴다.
+# 적재: vocab/gk-vocab.ttl
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX dct:  <http://purl.org/dc/terms/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX nmsc: <https://w3id.org/nmsc/>
+
+SELECT ?field ?value ?lang ?valueLabelKo ?valueLabelEn
+WHERE {
+  VALUES ?concept { <https://w3id.org/nmsc/instrument/ami> }
+  {
+    VALUES (?p ?field) {
+      (rdf:type "type") (skos:inScheme "inScheme") (skos:prefLabel "prefLabel") (skos:altLabel "altLabel") (skos:notation "notation")
+      (rdfs:label "label") (skos:definition "definition") (rdfs:comment "comment") (skos:scopeNote "scopeNote") (skos:note "note")
+      (nmsc:coverageNote "coverageNote") (skos:broader "broader") (skos:related "related")
+      (skos:exactMatch "exactMatch") (skos:closeMatch "closeMatch") (skos:broadMatch "broadMatch") (skos:narrowMatch "narrowMatch") (skos:relatedMatch "relatedMatch")
+      (owl:deprecated "deprecated") (dct:isReplacedBy "isReplacedBy") (skos:changeNote "changeNote") (rdfs:seeAlso "seeAlso") (dct:source "source")
+    }
+    ?concept ?p ?value .
+  } UNION {
+    ?value skos:broader ?concept .
+    BIND ("narrower" AS ?field)
+  }
+  BIND (LANG(?value) AS ?lang)
+  OPTIONAL { ?value skos:prefLabel ?valueLabelKo . FILTER (LANG(?valueLabelKo) = "ko") }
+  OPTIONAL { ?value skos:prefLabel ?valueLabelEn . FILTER (LANG(?valueLabelEn) = "en") }
+}
+ORDER BY ?field ?lang STR(?value)
