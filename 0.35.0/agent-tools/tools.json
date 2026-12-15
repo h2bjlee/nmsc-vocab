@@ -1,0 +1,408 @@
+{
+  "format": "nmsc-agent-tools-1",
+  "title_ko": "NMSC 위성 어휘 AI 조회 도구 질의",
+  "title_en": "NMSC satellite vocabulary agent tool queries",
+  "description_ko": "대화형 AI 가 NMSC 위성 어휘와 공식 용어집을 읽기 전용으로 조회하는 도구의 정의. 도구마다 SPARQL 1.1 질의 파일 하나, 적재할 파일, 입력 JSON Schema, 출력 칸의 뜻, 권장 행 수 상한을 둔다. 질의는 SPARQL 1.1 표준만 쓰며 Apache Jena ARQ 와 rdflib 7.6.0 에서 같은 결과를 낸다.",
+  "description_en": "Definitions of read-only tools with which a conversational agent looks up the NMSC satellite vocabulary and the official glossary. Each tool has one SPARQL 1.1 query file, the files to load, an input JSON Schema, the meaning of each output column and a recommended row limit. The queries use standard SPARQL 1.1 only and give the same results on Apache Jena ARQ and rdflib 7.6.0.",
+  "binding_ko": "질의 파일에서 처음 나오는 VALUES 줄이 매개변수 줄이고, 지금 값은 예시다. 도구를 부를 때 그 줄을(앞 공백은 그대로 두고) values_template 의 {이름} 자리를 채운 줄로 바꾼다. term 이 literal 이면 SPARQL 문자열 리터럴(따옴표로 감싸고 \\ \" 줄바꿈 탭을 이스케이프), iri 이면 <IRI>(공백과 <>\"{}|^`\\ 문자가 없어야 한다), 값이 없는 선택 매개변수는 UNDEF 로 채운다.",
+  "binding_en": "The first VALUES line in each query file is the parameter line, and its current values are examples. When calling a tool, replace that line (keeping its leading spaces) with values_template after filling each {name} slot. A literal term becomes a SPARQL string literal (quoted, with backslash, quote, newline and tab escaped); an iri term becomes <IRI> (no spaces and none of the characters <>\"{}|^`\\); an optional parameter with no value becomes UNDEF.",
+  "tools": [
+    {
+      "name": "find_concept",
+      "query": "agent-tools/find-concept.rq",
+      "load": [
+        "vocab/gk-vocab.ttl"
+      ],
+      "description_ko": "이름·약어·코드로 NMSC 위성 어휘의 개념을 찾아 개념 IRI 를 돌려준다. 대표 라벨·다른 이름·숨은 라벨·표기(notation)를 대소문자 없이 견주고, 같은 것을 먼저, 포함하는 것을 다음에 낸다. 질문 속 위성·탑재체·산출물·변수·영역 이름을 개념으로 바꿀 때 먼저 쓴다. 같은 개념이 맞은 라벨마다 여러 행으로 나올 수 있다.",
+      "description_en": "Finds concepts of the NMSC satellite vocabulary by name, abbreviation or code and returns their IRIs. It compares preferred, alternative and hidden labels and notations case-insensitively, listing exact matches before partial ones. Use it first to turn names of satellites, instruments, products, variables or areas in a question into concepts. The same concept may appear once per matching label.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "찾을 이름·약어·코드 / name, abbreviation or code to look for"
+          },
+          "scheme": {
+            "type": "string",
+            "format": "iri",
+            "description": "선택 — 이 개념 스킴 IRI 안에서만 찾는다(예: https://w3id.org/nmsc/scheme/product) / optional concept scheme IRI to search within"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "text",
+          "term": "literal",
+          "required": true
+        },
+        {
+          "name": "scheme",
+          "term": "iri",
+          "required": false
+        }
+      ],
+      "values_template": "VALUES (?text ?scheme) { ({text} {scheme}) }",
+      "example": {
+        "text": "AMI"
+      },
+      "output": [
+        {
+          "name": "concept",
+          "meaning_ko": "찾은 개념 IRI",
+          "meaning_en": "IRI of the concept found"
+        },
+        {
+          "name": "scheme",
+          "meaning_ko": "개념이 속한 개념 스킴 IRI",
+          "meaning_en": "IRI of the concept scheme it belongs to"
+        },
+        {
+          "name": "prefLabelKo",
+          "meaning_ko": "한국어 대표 라벨(없으면 빈칸)",
+          "meaning_en": "Korean preferred label (blank if none)"
+        },
+        {
+          "name": "prefLabelEn",
+          "meaning_ko": "영어 대표 라벨(없으면 빈칸)",
+          "meaning_en": "English preferred label (blank if none)"
+        },
+        {
+          "name": "matchedLabel",
+          "meaning_ko": "입력과 맞은 라벨·표기(언어 태그 포함)",
+          "meaning_en": "label or notation that matched the input (with language tag)"
+        },
+        {
+          "name": "matchProperty",
+          "meaning_ko": "맞은 라벨의 종류: prefLabel·altLabel·hiddenLabel·notation",
+          "meaning_en": "kind of label that matched: prefLabel, altLabel, hiddenLabel or notation"
+        },
+        {
+          "name": "matchType",
+          "meaning_ko": "exact(같음) 또는 contains(포함)",
+          "meaning_en": "exact or contains"
+        },
+        {
+          "name": "deprecated",
+          "meaning_ko": "폐기된 개념이면 true — 대체는 describe_concept 의 isReplacedBy",
+          "meaning_en": "true if the concept is deprecated - see isReplacedBy in describe_concept for its replacement"
+        }
+      ],
+      "max_rows": 50
+    },
+    {
+      "name": "describe_concept",
+      "query": "agent-tools/describe-concept.rq",
+      "load": [
+        "vocab/gk-vocab.ttl"
+      ],
+      "description_ko": "IRI 하나(개념·클래스·속성·관계 노드)의 뜻과 위치를 칸 하나에 한 행씩 돌려준다: 종류, 스킴, 라벨, 표기, 정의, 설명, 범위 메모, 상위·하위·관련 개념, 외부 대응(exactMatch 등), 폐기 여부와 대체 개념(isReplacedBy), 변경 메모, 출처. IRI 값에는 그 대상의 한국어·영어 대표 라벨을 붙인다. 폐기된 개념이면 isReplacedBy 행의 개념을 대신 쓴다.",
+      "description_en": "Returns the meaning and position of one IRI (concept, class, property or relation node), one row per field: type, scheme, labels, notation, definition, comment, scope note, broader, narrower and related concepts, external matches (exactMatch and others), deprecation and replacement (isReplacedBy), change notes and sources. IRI values carry the Korean and English preferred labels of their target. If the concept is deprecated, use the concept in the isReplacedBy rows instead.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "concept": {
+            "type": "string",
+            "format": "iri",
+            "description": "설명할 IRI(find_concept 의 concept) / IRI to describe (the concept column of find_concept)"
+          }
+        },
+        "required": [
+          "concept"
+        ],
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "concept",
+          "term": "iri",
+          "required": true
+        }
+      ],
+      "values_template": "VALUES ?concept { {concept} }",
+      "example": {
+        "concept": "https://w3id.org/nmsc/instrument/ami"
+      },
+      "output": [
+        {
+          "name": "field",
+          "meaning_ko": "칸 이름: type·inScheme·prefLabel·altLabel·notation·label·definition·comment·scopeNote·note·coverageNote·broader·narrower·related·exactMatch·closeMatch·broadMatch·narrowMatch·relatedMatch·deprecated·isReplacedBy·changeNote·seeAlso·source",
+          "meaning_en": "field name: type, inScheme, prefLabel, altLabel, notation, label, definition, comment, scopeNote, note, coverageNote, broader, narrower, related, exactMatch, closeMatch, broadMatch, narrowMatch, relatedMatch, deprecated, isReplacedBy, changeNote, seeAlso, source"
+        },
+        {
+          "name": "value",
+          "meaning_ko": "값(문자열 또는 IRI)",
+          "meaning_en": "value (string or IRI)"
+        },
+        {
+          "name": "lang",
+          "meaning_ko": "문자열 값의 언어 태그(ko·en, 없으면 빈칸)",
+          "meaning_en": "language tag of a string value (ko, en, or blank)"
+        },
+        {
+          "name": "valueLabelKo",
+          "meaning_ko": "값이 개념 IRI 일 때 그 한국어 대표 라벨",
+          "meaning_en": "Korean preferred label when the value is a concept IRI"
+        },
+        {
+          "name": "valueLabelEn",
+          "meaning_ko": "값이 개념 IRI 일 때 그 영어 대표 라벨",
+          "meaning_en": "English preferred label when the value is a concept IRI"
+        }
+      ],
+      "max_rows": 200
+    },
+    {
+      "name": "glossary_lookup",
+      "query": "agent-tools/glossary-lookup.rq",
+      "load": [
+        "vocab/glossary/glossary.ttl",
+        "vocab/glossary/nmsc-usage.ttl",
+        "vocab/gk-vocab.ttl"
+      ],
+      "description_ko": "약어 하나의 뜻을 국가기상위성센터 기상위성 용어집(공식 부분)에서 모두 찾는다. 같은 약어의 다른 뜻을 함께 돌려주며, 뜻마다 종류가 있다: glossary-entry(용어집 항목), vocabulary-concept(어휘 개념에 붙은 NMSC 사용 노트 — scheme 칸에 스킴), external(외부 레지스트리 IRI 에 붙은 NMSC 사용 노트). 대소문자를 가리지 않는다.",
+      "description_en": "Finds every sense of one abbreviation in the NMSC meteorological satellite glossary (official part). Other senses of the same abbreviation are returned together, each with a kind: glossary-entry (a glossary entry), vocabulary-concept (an NMSC usage note on a vocabulary concept - its scheme is in the scheme column) or external (an NMSC usage note on an external registry IRI). Case-insensitive.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "abbr": {
+            "type": "string",
+            "minLength": 1,
+            "description": "찾을 약어 / abbreviation to look up"
+          }
+        },
+        "required": [
+          "abbr"
+        ],
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "abbr",
+          "term": "literal",
+          "required": true
+        }
+      ],
+      "values_template": "VALUES ?abbr { {abbr} }",
+      "example": {
+        "abbr": "AMI"
+      },
+      "output": [
+        {
+          "name": "sense",
+          "meaning_ko": "뜻의 IRI(용어집 항목, 어휘 개념, 외부 IRI)",
+          "meaning_en": "IRI of the sense (glossary entry, vocabulary concept or external IRI)"
+        },
+        {
+          "name": "kind",
+          "meaning_ko": "glossary-entry·vocabulary-concept·external",
+          "meaning_en": "glossary-entry, vocabulary-concept or external"
+        },
+        {
+          "name": "scheme",
+          "meaning_ko": "어휘 개념이면 그 개념 스킴 IRI",
+          "meaning_en": "concept scheme IRI when the sense is a vocabulary concept"
+        },
+        {
+          "name": "labelKo",
+          "meaning_ko": "한국어 대표 라벨",
+          "meaning_en": "Korean preferred label"
+        },
+        {
+          "name": "labelEn",
+          "meaning_ko": "영어 대표 라벨(용어집 항목은 약어의 풀이)",
+          "meaning_en": "English preferred label (for a glossary entry, the expansion of the abbreviation)"
+        },
+        {
+          "name": "nmscLabelKo",
+          "meaning_ko": "NMSC 가 그 대상을 부르는 한국어 이름",
+          "meaning_en": "Korean name NMSC uses for the target"
+        },
+        {
+          "name": "note",
+          "meaning_ko": "NMSC 사용 맥락 설명",
+          "meaning_en": "NMSC usage note"
+        },
+        {
+          "name": "authority",
+          "meaning_ko": "용어집 항목의 권위 구분 IRI",
+          "meaning_en": "authority category IRI of a glossary entry"
+        },
+        {
+          "name": "status",
+          "meaning_ko": "용어집 항목의 상태 IRI",
+          "meaning_en": "status IRI of a glossary entry"
+        }
+      ],
+      "max_rows": 30
+    },
+    {
+      "name": "product_profile",
+      "query": "agent-tools/product-profile.rq",
+      "load": [
+        "vocab/gk-vocab.ttl"
+      ],
+      "description_ko": "산출물 하나의 개요를 칸 하나에 한 행씩 돌려준다: 이름·정의·폐기와 대체, 분류(물리 대상 그룹·현상·활용), 상위·하위·묶음 구성, 추정 변수, 처리 수준, 원천 탑재체, 운영 알고리즘, 생성 방법, 시간 관계, 운영 입력 산출물과 이 산출물을 입력으로 쓰는 산출물, 공간 해상도·산출 주기, 배포 방식, 처리 영역(원천 스캔 영역·영역별 격자 간격·영역 격자). 값이 IRI 이면 한국어·영어 라벨을 붙인다. 처리 영역 행은 node 칸에 산출물 × 처리 영역 노드가 있어 같은 노드의 행을 묶어 읽는다. 근거 문장과 출처는 describe_concept 로 본다.",
+      "description_en": "Returns an overview of one product, one row per field: names, definition, deprecation and replacement, classification (physical target group, phenomenon, application), broader, narrower and composition, estimated variables, processing level, source instrument, operational algorithm, generation method, temporal relation, operational input products and products that use this one as input, spatial resolution and production interval, dissemination methods, and processing areas (with source scan area, per-area grid spacing and area grid). IRI values carry Korean and English labels. Processing area rows have the product × processing area node in the node column, so rows sharing a node belong together. For evidence statements and sources use describe_concept.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "string",
+            "format": "iri",
+            "description": "산출물 개념 IRI(예: https://w3id.org/nmsc/product/sst — find_concept 에 scheme https://w3id.org/nmsc/scheme/product 를 주어 찾는다) / product concept IRI (find it with find_concept and scheme https://w3id.org/nmsc/scheme/product)"
+          }
+        },
+        "required": [
+          "product"
+        ],
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "product",
+          "term": "iri",
+          "required": true
+        }
+      ],
+      "values_template": "VALUES ?product { {product} }",
+      "example": {
+        "product": "https://w3id.org/nmsc/product/sst"
+      },
+      "output": [
+        {
+          "name": "field",
+          "meaning_ko": "칸 이름: prefLabel·altLabel·definition·note·coverageNote·editorialNote·deprecated·isReplacedBy·broader·narrower·hasPart·partOf·productCategory·relatedPhenomenon·applicationArea·estimatesVariable·processingLevel·derivedFromInstrument·operationalL1BInput·producedByAlgorithm·operationalAlgorithm·generationMethod·temporalRelation·satelliteObservationBased·operationalInput·inputTo·spatialResolutionInMeters·temporalResolution·disseminatedVia·processingArea·areaSpatialResolutionInMeters·areaGrid",
+          "meaning_en": "field name: prefLabel, altLabel, definition, note, coverageNote, editorialNote, deprecated, isReplacedBy, broader, narrower, hasPart, partOf, productCategory, relatedPhenomenon, applicationArea, estimatesVariable, processingLevel, derivedFromInstrument, operationalL1BInput, producedByAlgorithm, operationalAlgorithm, generationMethod, temporalRelation, satelliteObservationBased, operationalInput, inputTo, spatialResolutionInMeters, temporalResolution, disseminatedVia, processingArea, areaSpatialResolutionInMeters, areaGrid"
+        },
+        {
+          "name": "value",
+          "meaning_ko": "값(문자열 또는 IRI)",
+          "meaning_en": "value (string or IRI)"
+        },
+        {
+          "name": "lang",
+          "meaning_ko": "문자열 값의 언어 태그(ko·en, 없으면 빈칸)",
+          "meaning_en": "language tag of a string value (ko, en, or blank)"
+        },
+        {
+          "name": "valueLabelKo",
+          "meaning_ko": "값이 IRI 일 때 그 한국어 대표 라벨(없으면 한국어 rdfs:label)",
+          "meaning_en": "Korean preferred label when the value is an IRI (or its Korean rdfs:label)"
+        },
+        {
+          "name": "valueLabelEn",
+          "meaning_ko": "값이 IRI 일 때 그 영어 대표 라벨(없으면 영어 rdfs:label)",
+          "meaning_en": "English preferred label when the value is an IRI (or its English rdfs:label)"
+        },
+        {
+          "name": "node",
+          "meaning_ko": "processingArea·areaSpatialResolutionInMeters·areaGrid 행의 산출물 × 처리 영역 노드 IRI(그 밖에는 빈칸)",
+          "meaning_en": "IRI of the product × processing area node for processingArea, areaSpatialResolutionInMeters and areaGrid rows (blank otherwise)"
+        },
+        {
+          "name": "qualifier",
+          "meaning_ko": "셋째 축: processingArea 는 원천 스캔 영역(확인한 것만), areaSpatialResolutionInMeters 는 그 간격의 처리 영역, areaGrid 는 그 격자의 처리 영역(그 밖에는 빈칸)",
+          "meaning_en": "third axis: the source scan area for processingArea (only where verified), the processing area of the spacing for areaSpatialResolutionInMeters, the processing area of the grid for areaGrid (blank otherwise)"
+        },
+        {
+          "name": "qualifierLabelKo",
+          "meaning_ko": "qualifier 가 개념 IRI 일 때 그 한국어 대표 라벨",
+          "meaning_en": "Korean preferred label when the qualifier is a concept IRI"
+        },
+        {
+          "name": "qualifierLabelEn",
+          "meaning_ko": "qualifier 가 IRI 일 때 그 영어 대표 라벨(없으면 영어 rdfs:label — 예: 파장 값)",
+          "meaning_en": "English preferred label when the qualifier is an IRI (or its English rdfs:label, e.g. a wavelength value)"
+        }
+      ],
+      "max_rows": 120
+    },
+    {
+      "name": "instrument_profile",
+      "query": "agent-tools/instrument-profile.rq",
+      "load": [
+        "vocab/gk-vocab.ttl"
+      ],
+      "description_ko": "탑재체 하나의 개요를 칸 하나에 한 행씩 돌려준다: 이름·표기·정의, 탑재체 유형(broader)과 외부 대응, 탑재 위성, 제공 기관과 개발 분담, WMO 코드, 하위·상위 시스템, 위성 × 탑재체 운용(위성·상태·시작·종료), 채널과 중심 파장, 관측 변수와 관련도, 관측 한계, 스캔 영역(장면 번호·swath 수), 관측 계획(주기)과 계획마다 장면별 관측 횟수. 값이 IRI 이면 한국어·영어 라벨을 붙인다. node 칸은 그 행을 잇는 중간 대상(운용 노드·관측 능력 노드·영역·관측 계획)이라 같은 node 의 행을 묶어 읽는다.",
+      "description_en": "Returns an overview of one instrument, one row per field: names, notation, definition, instrument type (broader) and external matches, carrying satellite, providing agency and development role, WMO code, subsystems and parent systems, satellite × instrument deployment (satellite, status, start, end), channels with central wavelength, observed variables with relevancy, observing limitations, scan areas (scene ID and swath count), and observation timelines (cycle) with per-scene scan counts. IRI values carry Korean and English labels. The node column holds the intermediate item linking the row (deployment node, observing capability node, area or timeline), so rows sharing a node belong together.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "instrument": {
+            "type": "string",
+            "format": "iri",
+            "description": "탑재체 개념 IRI(예: https://w3id.org/nmsc/instrument/ami — find_concept 에 scheme https://w3id.org/nmsc/scheme/instrument 를 주어 찾는다) / instrument concept IRI (find it with find_concept and scheme https://w3id.org/nmsc/scheme/instrument)"
+          }
+        },
+        "required": [
+          "instrument"
+        ],
+        "additionalProperties": false
+      },
+      "parameters": [
+        {
+          "name": "instrument",
+          "term": "iri",
+          "required": true
+        }
+      ],
+      "values_template": "VALUES ?instrument { {instrument} }",
+      "example": {
+        "instrument": "https://w3id.org/nmsc/instrument/ami"
+      },
+      "output": [
+        {
+          "name": "field",
+          "meaning_ko": "칸 이름: prefLabel·altLabel·notation·definition·scopeNote·coverageNote·editorialNote·deprecated·isReplacedBy·broader·exactMatch·carriedBy·providingAgency·developmentRole·wmoInstrumentCode·hasSubSystem·subSystemOf·deployment·deploymentStart·deploymentEnd·channel·observesVariable·observingLimitation·scanArea·swathCount·observationTimeline·timelineScene",
+          "meaning_en": "field name: prefLabel, altLabel, notation, definition, scopeNote, coverageNote, editorialNote, deprecated, isReplacedBy, broader, exactMatch, carriedBy, providingAgency, developmentRole, wmoInstrumentCode, hasSubSystem, subSystemOf, deployment, deploymentStart, deploymentEnd, channel, observesVariable, observingLimitation, scanArea, swathCount, observationTimeline, timelineScene"
+        },
+        {
+          "name": "value",
+          "meaning_ko": "값(문자열 또는 IRI)",
+          "meaning_en": "value (string or IRI)"
+        },
+        {
+          "name": "lang",
+          "meaning_ko": "문자열 값의 언어 태그(ko·en, 없으면 빈칸)",
+          "meaning_en": "language tag of a string value (ko, en, or blank)"
+        },
+        {
+          "name": "valueLabelKo",
+          "meaning_ko": "값이 IRI 일 때 그 한국어 대표 라벨(없으면 한국어 rdfs:label)",
+          "meaning_en": "Korean preferred label when the value is an IRI (or its Korean rdfs:label)"
+        },
+        {
+          "name": "valueLabelEn",
+          "meaning_ko": "값이 IRI 일 때 그 영어 대표 라벨(없으면 영어 rdfs:label)",
+          "meaning_en": "English preferred label when the value is an IRI (or its English rdfs:label)"
+        },
+        {
+          "name": "node",
+          "meaning_ko": "그 행을 잇는 중간 대상 IRI: deployment·deploymentStart·deploymentEnd·scanArea·observationTimeline 은 운용 노드, observesVariable·observingLimitation 은 관측 능력 노드, swathCount 는 스캔 영역, timelineScene 은 관측 계획(그 밖에는 빈칸)",
+          "meaning_en": "IRI of the intermediate item linking the row: the deployment node for deployment, deploymentStart, deploymentEnd, scanArea and observationTimeline; the observing capability node for observesVariable and observingLimitation; the scan area for swathCount; the timeline for timelineScene (blank otherwise)"
+        },
+        {
+          "name": "qualifier",
+          "meaning_ko": "셋째 축: deployment 는 운용 상태, deploymentStart·deploymentEnd 는 위성, channel 은 중심 파장, observesVariable 은 관련도, observingLimitation 은 그 한계의 변수, scanArea 는 장면 번호, observationTimeline 은 반복 주기(xsd:duration), timelineScene 은 주기당 관측 횟수(그 밖에는 빈칸)",
+          "meaning_en": "third axis: lifecycle status for deployment, the satellite for deploymentStart and deploymentEnd, central wavelength for channel, relevancy for observesVariable, the variable the limitation applies to for observingLimitation, scene ID for scanArea, repeat cycle (xsd:duration) for observationTimeline, scans per cycle for timelineScene (blank otherwise)"
+        },
+        {
+          "name": "qualifierLabelKo",
+          "meaning_ko": "qualifier 가 개념 IRI 일 때 그 한국어 대표 라벨",
+          "meaning_en": "Korean preferred label when the qualifier is a concept IRI"
+        },
+        {
+          "name": "qualifierLabelEn",
+          "meaning_ko": "qualifier 가 IRI 일 때 그 영어 대표 라벨(없으면 영어 rdfs:label — 예: 파장 값)",
+          "meaning_en": "English preferred label when the qualifier is an IRI (or its English rdfs:label, e.g. a wavelength value)"
+        }
+      ],
+      "max_rows": 200
+    }
+  ]
+}

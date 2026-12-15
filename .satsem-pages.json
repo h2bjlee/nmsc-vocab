@@ -2,10 +2,10 @@
  "producer": "nmsc-vocab source repository — site generator",
  "decision": "0007 (stage 1)",
  "site": "https://h2bjlee.github.io/nmsc-vocab/",
- "version": "0.34.1",
- "label": "0.34.1-g1.2.0",
- "tag": "v0.34.1",
- "commit": "6e351ec0f6f6db9279c01bde224088c014ca6256",
+ "version": "0.35.0",
+ "label": "0.35.0-g1.2.0",
+ "tag": "v0.35.0",
+ "commit": "8a0915495d5971375c3914a8aa405469576f552e",
  "archives": [
   "0.24.0",
   "0.25.0",
@@ -17,7 +17,8 @@
   "0.31.0",
   "0.32.0",
   "0.33.0",
-  "0.34.0"
+  "0.34.0",
+  "0.34.1"
  ],
  "license": "KOGL-Type1",
  "distribution": "public-generated"

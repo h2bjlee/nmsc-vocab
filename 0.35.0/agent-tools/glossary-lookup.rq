@@ -1,0 +1,35 @@
+# 도구 glossary_lookup — 약어 하나의 용어집 뜻을 모두 돌려준다(공식 용어집만, 같은 약어의 다른 뜻 포함, 대소문자 무시).
+# 뜻의 종류(kind): glossary-entry = 용어집 항목, vocabulary-concept = 어휘 개념에 붙은 NMSC 사용 노트, external = 외부 IRI 에 붙은 NMSC 사용 노트.
+# 매개변수: 처음 나오는 VALUES 줄(?abbr 필수 문자열) — 지금 값은 예시다. 도구는 tools.json 의 values_template 으로 이 줄을 바꿔 쓴다.
+# 적재: vocab/glossary/glossary.ttl + vocab/glossary/nmsc-usage.ttl + vocab/gk-vocab.ttl(어휘 개념의 라벨·스킴)
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX nmsc: <https://w3id.org/nmsc/>
+
+SELECT ?sense ?kind ?scheme ?labelKo ?labelEn ?nmscLabelKo ?note ?authority ?status
+WHERE {
+  {
+    SELECT DISTINCT ?sense WHERE {
+      VALUES ?abbr { "AMI" }
+      {
+        ?sense nmsc:abbreviation ?a .
+      } UNION {
+        ?sense nmsc:nmscLabel ?a .
+        FILTER (LANG(?a) = "")
+      } UNION {
+        VALUES ?lp { skos:prefLabel skos:altLabel skos:notation }
+        ?sense ?lp ?a .
+        FILTER EXISTS { ?sense nmsc:nmscNote ?n0 }
+      }
+      FILTER (LCASE(STR(?a)) = LCASE(STR(?abbr)))
+    }
+  }
+  OPTIONAL { ?sense skos:inScheme ?scheme }
+  BIND (IF(EXISTS { ?sense a nmsc:GlossaryEntry }, "glossary-entry", IF(BOUND(?scheme), "vocabulary-concept", "external")) AS ?kind)
+  OPTIONAL { ?sense nmsc:glossaryAuthority ?authority }
+  OPTIONAL { ?sense nmsc:glossaryStatus ?status }
+  OPTIONAL { ?sense skos:prefLabel ?labelKo . FILTER (LANG(?labelKo) = "ko") }
+  OPTIONAL { ?sense skos:prefLabel ?labelEn . FILTER (LANG(?labelEn) = "en") }
+  OPTIONAL { ?sense nmsc:nmscLabel ?nmscLabelKo . FILTER (LANG(?nmscLabelKo) = "ko") }
+  OPTIONAL { ?sense nmsc:nmscNote ?note }
+}
+ORDER BY ?kind STR(?sense)

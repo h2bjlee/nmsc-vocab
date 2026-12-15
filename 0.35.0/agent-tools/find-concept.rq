@@ -1,0 +1,24 @@
+# 도구 find_concept — 라벨·별칭·약어·표기로 어휘 개념을 찾는다(대소문자 무시, 같음 먼저 그다음 포함).
+# 매개변수: 처음 나오는 VALUES 줄(?text 필수 문자열, ?scheme 선택 스킴 IRI — 없으면 UNDEF) — 지금 값은 예시다. 도구는 tools.json 의 values_template 으로 이 줄을 바꿔 쓴다.
+# 적재: vocab/gk-vocab.ttl
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+SELECT ?concept ?scheme ?prefLabelKo ?prefLabelEn ?matchedLabel ?matchProperty ?matchType ?deprecated
+WHERE {
+  VALUES (?text ?scheme) { ("AMI" UNDEF) }
+  VALUES (?p ?matchProperty) { (skos:prefLabel "prefLabel") (skos:altLabel "altLabel") (skos:hiddenLabel "hiddenLabel") (skos:notation "notation") }
+  ?concept ?p ?matchedLabel .
+  ?concept a skos:Concept ;
+           skos:inScheme ?scheme .
+  BIND (LCASE(STR(?matchedLabel)) AS ?l)
+  BIND (LCASE(STR(?text)) AS ?t)
+  FILTER (CONTAINS(?l, ?t))
+  BIND (IF(?l = ?t, "exact", "contains") AS ?matchType)
+  BIND (IF(?l = ?t, 0, 1) AS ?rank)
+  OPTIONAL { ?concept skos:prefLabel ?prefLabelKo . FILTER (LANG(?prefLabelKo) = "ko") }
+  OPTIONAL { ?concept skos:prefLabel ?prefLabelEn . FILTER (LANG(?prefLabelEn) = "en") }
+  OPTIONAL { ?concept owl:deprecated ?dep }
+  BIND (COALESCE(?dep, false) AS ?deprecated)
+}
+ORDER BY ?rank STRLEN(?l) ?l STR(?concept) ?matchProperty
